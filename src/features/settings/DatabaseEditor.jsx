@@ -862,10 +862,10 @@ export default function DatabaseEditor() {
                             {s.full_name}
                           </td>
                           <td className="px-3.5 py-2.5 text-neutral-700">
-                            {s.class_name || ''}
+                            {s.class_ref?.name || s.class_name || ''}
                           </td>
                           <td className="px-3.5 py-2.5 text-neutral-700">
-                            {s.dorm_room || ''}
+                            {s.dorm_ref?.name || s.dorm_room || ''}
                           </td>
                           <td className="px-3.5 py-2.5 tabular-nums text-neutral-600">
                             {s.parent_contact || ''}

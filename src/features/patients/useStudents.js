@@ -7,17 +7,29 @@ const GRADE_ORDER = { X: 1, XI: 2, XII: 3 };
  * Mengelompokkan daftar siswa berdasarkan tingkat (X, XI, XII) dan nama kelas.
  * @returns {Array<{ grade: string, classes: Array<{ className: string, students: Array }> }>}
  */
-export function groupStudentsByClass(students = []) {
+export function groupStudentsByClass(students = [], masterClasses = []) {
   const gradeMap = new Map();
 
-  for (const student of students) {
-    const className = (student.class_name || 'Lainnya').trim();
-    const grade = className.includes('.') ? className.split('.')[0] : 'Lainnya';
-
+  const ensureClassBucket = (rawClassName, rawGrade) => {
+    const className = (rawClassName || 'Lainnya').trim();
+    const grade =
+      (rawGrade || '').trim() ||
+      (className.includes('.') ? className.split('.')[0] : 'Lainnya');
     if (!gradeMap.has(grade)) gradeMap.set(grade, new Map());
     const classMap = gradeMap.get(grade);
     if (!classMap.has(className)) classMap.set(className, []);
-    classMap.get(className).push(student);
+    return classMap.get(className);
+  };
+
+  for (const cls of masterClasses) {
+    if (cls?.name) ensureClassBucket(cls.name, cls.grade);
+  }
+
+  for (const student of students) {
+    const className = (student.class_ref?.name || student.class_name || 'Lainnya').trim();
+    const grade = student.class_ref?.grade || '';
+    const bucket = ensureClassBucket(className, grade);
+    bucket.push(student);
   }
 
   return [...gradeMap.entries()]
@@ -51,7 +63,9 @@ export function useStudents(search = '') {
     try {
       let query = supabase
         .from('students')
-        .select('*, wali_kelas:wali_kelas_id(full_name)')
+        .select(
+          '*, class_ref:class_id(id, name, grade), dorm_ref:dorm_room_id(id, name, capacity), wali_kelas:wali_kelas_id(full_name)'
+        )
         .order('full_name', { ascending: true });
 
       if (search) {

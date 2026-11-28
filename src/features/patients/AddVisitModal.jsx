@@ -2,6 +2,7 @@ import { useState, useMemo } from 'react';
 import { X, Loader2, AlertCircle, Search } from 'lucide-react';
 import AnimatedModal from '@/components/ui/AnimatedModal';
 import { useStudents, groupStudentsByClass } from './useStudents';
+import { useMasterData } from '@/features/settings/useMasterData';
 import { supabase } from '@/lib/supabase/client';
 import { useAuth } from '@/lib/supabase/hooks/useAuth';
 import { VISIT_STATUS_LABELS } from '@/utils/constants';
@@ -13,6 +14,7 @@ import { validateVisitForm } from '@/utils/validators';
 export default function AddVisitModal({ open, onClose, onCreated }) {
   const { profile } = useAuth();
   const { students } = useStudents();
+  const { classes: masterClasses } = useMasterData();
 
   const [selectedClass, setSelectedClass] = useState('');
   const [studentQuery, setStudentQuery] = useState('');
@@ -26,13 +28,17 @@ export default function AddVisitModal({ open, onClose, onCreated }) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
-  const groupedClasses = useMemo(() => groupStudentsByClass(students), [students]);
+  const groupedClasses = useMemo(
+    () => groupStudentsByClass(students, masterClasses),
+    [students, masterClasses]
+  );
 
   const filteredStudents = useMemo(() => {
     if (!selectedClass) return [];
     const q = studentQuery.trim().toLowerCase();
     return students.filter((s) => {
-      if (s.class_name !== selectedClass) return false;
+      const clsName = s.class_ref?.name || s.class_name;
+      if (clsName !== selectedClass) return false;
       if (!q) return true;
       return (
         s.full_name.toLowerCase().includes(q) ||

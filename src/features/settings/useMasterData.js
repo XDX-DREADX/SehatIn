@@ -20,7 +20,9 @@ export function useMasterData() {
         supabase.from('dorm_rooms').select('*').order('name', { ascending: true }),
         supabase
           .from('students')
-          .select('*, wali_kelas:wali_kelas_id(full_name)')
+          .select(
+            '*, class_ref:class_id(id, name, grade), dorm_ref:dorm_room_id(id, name, capacity), wali_kelas:wali_kelas_id(full_name)'
+          )
           .order('full_name', { ascending: true }),
       ]);
 
