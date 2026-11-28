@@ -8,6 +8,7 @@ import RoleSelector from '@/components/auth/RoleSelector';
 import DoctorGrid from '@/components/auth/DoctorGrid';
 import PasswordVerification from '@/components/auth/PasswordVerification';
 import { signIn, signOut, fetchUserProfile } from '@/lib/supabase/auth';
+import { setRememberMePreference } from '@/lib/supabase/client';
 import { useAuth } from '@/lib/supabase/hooks/useAuth';
 import { ROLES, ROLE_LABELS, getHomePath } from '@/utils/constants';
 
@@ -64,10 +65,11 @@ export default function LoginPage() {
     }
   };
 
-  const handleLoginSubmit = async ({ email, password }) => {
+  const handleLoginSubmit = async ({ email, password, rememberMe = true }) => {
     setSubmitting(true);
     setError('');
     try {
+      setRememberMePreference(rememberMe);
       const authData = await signIn(email, password);
       const userId = authData?.user?.id;
       if (!userId) {

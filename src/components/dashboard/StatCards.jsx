@@ -38,8 +38,9 @@ export default function StatCards({
     },
     {
       label: 'Dirawat di UKS',
-      value: `${inUksCount} / ${bedCapacity}`,
-      subtitle: 'ranjang terisi',
+      value: null,
+      subtitle: null,
+      labelOnly: true,
       icon: BedDouble,
       iconBg: 'bg-sage-100 text-sage-700',
       alert: false,
@@ -72,10 +73,20 @@ export default function StatCards({
         return (
           <div
             key={card.label}
-            className="rounded-2xl border border-border bg-surface p-5 shadow-xs transition-shadow hover:shadow-sm"
+            className={`rounded-2xl border border-border bg-surface p-5 shadow-xs transition-shadow hover:shadow-sm ${
+              card.labelOnly ? 'flex flex-col justify-between' : ''
+            }`}
           >
             <div className="flex items-start justify-between gap-3">
-              <p className="text-xs font-medium text-neutral-500">{card.label}</p>
+              <p
+                className={
+                  card.labelOnly
+                    ? 'font-serif text-lg font-semibold text-neutral-900'
+                    : 'text-xs font-medium text-neutral-500'
+                }
+              >
+                {card.label}
+              </p>
               <div
                 className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${card.iconBg}`}
               >
@@ -83,21 +94,25 @@ export default function StatCards({
               </div>
             </div>
 
-            {loading ? (
-              <div className="mt-3 h-8 w-20 animate-pulse rounded-lg bg-canvas" />
-            ) : (
-              <p
-                className={`mt-2 font-serif text-3xl font-semibold tabular-nums ${
-                  card.alert ? 'text-status-offline' : 'text-neutral-900'
-                }`}
-              >
-                {card.value}
-              </p>
-            )}
+            {!card.labelOnly && (
+              <>
+                {loading ? (
+                  <div className="mt-3 h-8 w-20 animate-pulse rounded-lg bg-canvas" />
+                ) : (
+                  <p
+                    className={`mt-2 font-serif text-3xl font-semibold tabular-nums ${
+                      card.alert ? 'text-status-offline' : 'text-neutral-900'
+                    }`}
+                  >
+                    {card.value}
+                  </p>
+                )}
 
-            <p className="mt-1.5 truncate text-xs text-neutral-500">
-              {card.subtitle}
-            </p>
+                <p className="mt-1.5 truncate text-xs text-neutral-500">
+                  {card.subtitle}
+                </p>
+              </>
+            )}
           </div>
         );
       })}

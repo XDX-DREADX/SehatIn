@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { ArrowLeft, Eye, EyeOff, Lock, Mail, AlertCircle, Loader2 } from 'lucide-react';
 import { ROLE_LABELS } from '@/utils/constants';
 import { getInitials } from '@/utils/formatters';
+import { getRememberMePreference } from '@/lib/supabase/client';
 
 const NIP_TO_EMAIL = {
   'DOK-001': 'dokter1@smancmbbs.sch.id',
@@ -36,6 +37,7 @@ export default function PasswordVerification({
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
+  const [rememberMe, setRememberMe] = useState(getRememberMePreference);
 
   useEffect(() => {
     const nip = selectedDoctor?.profiles?.nip_username;
@@ -50,7 +52,7 @@ export default function PasswordVerification({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSubmit({ email: email.trim(), password });
+    onSubmit({ email: email.trim(), password, rememberMe });
   };
 
   const doctorName = selectedDoctor?.profiles?.full_name;
@@ -165,6 +167,20 @@ export default function PasswordVerification({
             </button>
           </div>
         </div>
+
+        <label
+          htmlFor="login-remember"
+          className="flex cursor-pointer items-center gap-2.5 select-none text-xs text-neutral-600"
+        >
+          <input
+            id="login-remember"
+            type="checkbox"
+            checked={rememberMe}
+            onChange={(e) => setRememberMe(e.target.checked)}
+            className="h-4 w-4 rounded border-border text-sage-600 accent-sage-600 focus:ring-2 focus:ring-sage-500/30"
+          />
+          <span>Ingat saya di perangkat ini</span>
+        </label>
 
         <button
           type="submit"
