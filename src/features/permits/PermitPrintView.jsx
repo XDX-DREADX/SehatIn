@@ -188,8 +188,8 @@ export default function PermitPrintView({ permit, onClose, onPrinted }) {
     <AnimatedModal
       open={Boolean(permit)}
       onClose={onClose}
-      overlayClassName="py-4 print:static print:block print:bg-white print:p-0"
-      className="force-light flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-2xl print:block print:max-h-none print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:shadow-none"
+      overlayClassName="print-modal-overlay py-4 print:static print:block print:bg-white print:p-0"
+      className="force-light print-modal-panel flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-2xl print:block print:max-h-none print:max-w-none print:overflow-visible print:rounded-none print:border-0 print:shadow-none"
     >
       {activePermit && (
         <>
@@ -211,8 +211,11 @@ export default function PermitPrintView({ permit, onClose, onPrinted }) {
           </div>
 
           {/* Scrollable Document Body */}
-          <div className="flex-1 overflow-y-auto px-5 py-5 sm:px-7 print:overflow-visible print:p-0">
-            <div className="print-letter-sheet rounded-xl border border-border bg-white p-6 text-neutral-900 sm:p-8 print:rounded-none print:border-0 print:p-0">
+          <div className="print-modal-scroll flex-1 overflow-y-auto px-5 py-5 sm:px-7 print:overflow-visible print:p-0">
+            <div
+              id="printable-permit-letter"
+              className="print-letter-sheet rounded-xl border border-border bg-white p-6 text-neutral-900 sm:p-8 print:rounded-none print:border-0"
+            >
               <div className="border-b-2 border-neutral-800 pb-4 text-center">
                 <h2 className="font-serif text-xl font-bold tracking-wide">
                   UNIT KESEHATAN SISWA (SehatIn)
