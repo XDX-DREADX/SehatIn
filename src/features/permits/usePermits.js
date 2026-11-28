@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase/client';
 /**
  * Hook to fetch and manage return permits (Perizinan).
  *
- * Actual schema — return_permits:
+ * Actual schema: return_permits:
  *   id, visit_id (FK→visits), doctor_id (FK→profiles),
  *   medical_reason, return_date, est_back_date, pickup_person,
  *   status (permit_status enum: pending_wali|pending_kesiswaan|pending_tu|approved|rejected),

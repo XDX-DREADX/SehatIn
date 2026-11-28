@@ -2,7 +2,7 @@ import { supabase } from './client';
 
 /**
  * Sign in with email and password.
- * Supabase Auth uses email for signIn — the nip_username is on profiles table.
+ * Supabase Auth uses email for signIn: the nip_username is on profiles table.
  */
 export async function signIn(email, password) {
   const { data, error } = await supabase.auth.signInWithPassword({

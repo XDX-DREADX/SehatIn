@@ -4,7 +4,7 @@ import { useTheme } from '@/context/ThemeContext';
 import AnimatedModal from '@/components/ui/AnimatedModal';
 
 /**
- * AuthCapsuleNav — Compact top-center capsule navbar for the Login & Direct Access pages.
+ * AuthCapsuleNav: Compact top-center capsule navbar for the Login & Direct Access pages.
  */
 export default function AuthCapsuleNav() {
   const [helpOpen, setHelpOpen] = useState(false);

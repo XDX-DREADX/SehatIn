@@ -8,7 +8,7 @@ import { VISIT_STATUS_LABELS } from '@/utils/constants';
 import { validateVisitForm } from '@/utils/validators';
 
 /**
- * AddVisitModal — Create a new student UKS visit record with class grouping & student search.
+ * AddVisitModal: Create a new student UKS visit record with class grouping & student search.
  */
 export default function AddVisitModal({ open, onClose, onCreated }) {
   const { profile } = useAuth();
@@ -124,12 +124,12 @@ export default function AddVisitModal({ open, onClose, onCreated }) {
               onChange={(e) => handleClassChange(e.target.value)}
               className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-neutral-900 focus:border-sage-500 focus:outline-none"
             >
-              <option value="">-- Pilih kelas --</option>
+              <option value="">Pilih kelas</option>
               {groupedClasses.map((grp) => (
                 <optgroup key={grp.grade} label={`Kelas ${grp.grade}`}>
                   {grp.classes.map((cls) => (
                     <option key={cls.className} value={cls.className}>
-                      {cls.className} ({cls.students.length} santri)
+                      {cls.className} ({cls.students.length} siswa)
                     </option>
                   ))}
                 </optgroup>
@@ -157,7 +157,7 @@ export default function AddVisitModal({ open, onClose, onCreated }) {
 
         <div>
           <label className="mb-1.5 block text-xs font-medium text-neutral-700">
-            Pilih Santri *
+            Pilih Siswa *
           </label>
           <select
             required
@@ -168,10 +168,10 @@ export default function AddVisitModal({ open, onClose, onCreated }) {
           >
             <option value="">
               {!selectedClass
-                ? '-- Pilih kelas terlebih dahulu --'
+                ? 'Pilih kelas terlebih dahulu'
                 : filteredStudents.length === 0
-                  ? '-- Santri tidak ditemukan --'
-                  : `-- Pilih santri (${filteredStudents.length}) --`}
+                  ? '-- Siswa tidak ditemukan --'
+                  : `Pilih siswa (${filteredStudents.length})`}
             </option>
             {filteredStudents.map((s) => (
               <option key={s.id} value={s.id}>

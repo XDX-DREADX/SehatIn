@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from 'react';
 import { Mic, Square, X } from 'lucide-react';
 
 /**
- * VoiceNoteRecorder — Records audio via MediaRecorder API and returns a Blob.
+ * VoiceNoteRecorder: Records audio via MediaRecorder API and returns a Blob.
  */
 export default function VoiceNoteRecorder({ onRecorded, disabled = false }) {
   const [recording, setRecording] = useState(false);

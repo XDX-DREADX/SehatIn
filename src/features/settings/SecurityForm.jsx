@@ -3,7 +3,7 @@ import { Eye, EyeOff, Loader2, CheckCircle2, AlertCircle } from 'lucide-react';
 import { updatePassword } from '@/lib/supabase/auth';
 
 /**
- * SecurityForm — Change user password via Supabase Auth.
+ * SecurityForm: Change user password via Supabase Auth.
  */
 export default function SecurityForm() {
   const [password, setPassword] = useState('');
@@ -43,7 +43,7 @@ export default function SecurityForm() {
         Keamanan Akun
       </h2>
       <p className="mt-1 text-xs text-neutral-500">
-        Perbarui kata sandi akun Anda secara berkala untuk menjaga keamanan data medis santri.
+        Perbarui kata sandi akun Anda secara berkala untuk menjaga keamanan data medis siswa.
       </p>
 
       {feedback.message && (

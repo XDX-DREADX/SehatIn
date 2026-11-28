@@ -7,7 +7,7 @@ import { useAuth } from '@/lib/supabase/hooks/useAuth';
 import { validatePermitForm } from '@/utils/validators';
 
 /**
- * CreatePermitModal — Doctor submits a new return permit request (Tahap 1).
+ * CreatePermitModal: Doctor submits a new return permit request (Tahap 1).
  */
 export default function CreatePermitModal({ open, onClose, onCreated }) {
   const { user } = useAuth();
@@ -114,7 +114,7 @@ export default function CreatePermitModal({ open, onClose, onCreated }) {
       <form onSubmit={handleSubmit} className="mt-5 space-y-4">
         <div>
           <label className="mb-1.5 block text-xs font-medium text-neutral-700">
-            Pilih Kunjungan Santri *
+            Pilih Kunjungan Siswa *
           </label>
           <select
             required
@@ -122,10 +122,10 @@ export default function CreatePermitModal({ open, onClose, onCreated }) {
             onChange={(e) => handleVisitChange(e.target.value)}
             className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-neutral-900 focus:border-sage-500 focus:outline-none"
           >
-            <option value="">-- Pilih pasien kunjungan --</option>
+            <option value="">Pilih pasien kunjungan</option>
             {visits.map((v) => (
               <option key={v.id} value={v.id}>
-                {v.students?.full_name || 'Santri'} ({v.students?.class_name || '—'}) —{' '}
+                {v.students?.full_name || 'Siswa'} ({v.students?.class_name || ''}){' '}
                 {v.symptoms}
               </option>
             ))}

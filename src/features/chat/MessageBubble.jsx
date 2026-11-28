@@ -7,7 +7,7 @@ function isAudioUrl(url = '') {
 }
 
 /**
- * MessageBubble — Renders text, inline image, or voice note in chat stream.
+ * MessageBubble: Renders text, inline image, or voice note in chat stream.
  */
 export default function MessageBubble({ msg, isOwn }) {
   const senderName = msg.sender?.full_name || 'Petugas';

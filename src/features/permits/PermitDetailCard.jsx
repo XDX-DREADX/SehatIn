@@ -4,7 +4,7 @@ import PermitStepper from './PermitStepper';
 import PermitAuditLog from './PermitAuditLog';
 
 /**
- * PermitDetailCard — Right-pane detail view for a return permit.
+ * PermitDetailCard: Right-pane detail view for a return permit.
  */
 export default function PermitDetailCard({ permit, actionSlot }) {
   if (!permit) {
@@ -30,10 +30,10 @@ export default function PermitDetailCard({ permit, actionSlot }) {
           <div>
             <p className="font-mono text-xs text-neutral-400">{shortCode}</p>
             <h2 className="font-serif text-xl font-semibold text-neutral-900">
-              {student?.full_name || 'Santri'}
+              {student?.full_name || 'Siswa'}
             </h2>
             <p className="text-xs text-neutral-500">
-              {student?.class_name || '—'} · {student?.dorm_room || '—'} · Wali:{' '}
+              {student?.class_name || ''} · {student?.dorm_room || ''} · Wali:{' '}
               {waliName}
             </p>
           </div>
@@ -64,7 +64,7 @@ export default function PermitDetailCard({ permit, actionSlot }) {
           <div>
             <p className="text-neutral-400">Keluhan Kunjungan</p>
             <p className="mt-0.5 font-semibold text-neutral-900">
-              {permit.visit?.symptoms || '—'}
+              {permit.visit?.symptoms || ''}
             </p>
           </div>
           <div className="sm:col-span-2">
@@ -76,25 +76,25 @@ export default function PermitDetailCard({ permit, actionSlot }) {
           <div>
             <p className="text-neutral-400">Tanggal pulang</p>
             <p className="mt-0.5 font-semibold tabular-nums text-neutral-900">
-              {permit.return_date ? formatShortDate(permit.return_date) : '—'}
+              {permit.return_date ? formatShortDate(permit.return_date) : ''}
             </p>
           </div>
           <div>
             <p className="text-neutral-400">Estimasi kembali</p>
             <p className="mt-0.5 font-semibold tabular-nums text-neutral-900">
-              {permit.est_back_date ? formatShortDate(permit.est_back_date) : '—'}
+              {permit.est_back_date ? formatShortDate(permit.est_back_date) : ''}
             </p>
           </div>
           <div>
             <p className="text-neutral-400">Penjemput</p>
             <p className="mt-0.5 font-semibold text-neutral-900">
-              {permit.pickup_person || '—'}
+              {permit.pickup_person || ''}
             </p>
           </div>
           <div>
             <p className="text-neutral-400">Kontak orang tua</p>
             <p className="mt-0.5 font-semibold tabular-nums text-neutral-900">
-              {permit.parent_phone || student?.parent_contact || '—'}
+              {permit.parent_phone || student?.parent_contact || ''}
             </p>
           </div>
         </div>

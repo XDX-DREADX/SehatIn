@@ -8,7 +8,7 @@ import PermitActionPanel from '@/features/permits/PermitActionPanel';
 import PermitPrintView from '@/features/permits/PermitPrintView';
 
 /**
- * PermitDirectAccessPage — accessed via /perizinan/akses/:token
+ * PermitDirectAccessPage: accessed via /perizinan/akses/:token
  * Allows Wali Kelas (when pending_wali) and Tata Usaha (when pending_tu)
  * to review, approve, or print the return permit via direct link.
  */
@@ -80,7 +80,7 @@ export default function PermitDirectAccessPage() {
                   : 'ARSIP IZIN'}
             </p>
             <h1 className="mt-1 font-serif text-2xl font-semibold text-neutral-900">
-              Persetujuan Izin Pulang Santri
+              Persetujuan Izin Pulang Siswa
             </h1>
           </div>
 

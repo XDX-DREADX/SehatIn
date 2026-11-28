@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase/client';
 const GRADE_ORDER = { X: 1, XI: 2, XII: 3 };
 
 /**
- * Mengelompokkan daftar santri berdasarkan tingkat (X, XI, XII) dan nama kelas.
+ * Mengelompokkan daftar siswa berdasarkan tingkat (X, XI, XII) dan nama kelas.
  * @returns {Array<{ grade: string, classes: Array<{ className: string, students: Array }> }>}
  */
 export function groupStudentsByClass(students = []) {
@@ -36,7 +36,7 @@ export function groupStudentsByClass(students = []) {
 /**
  * Hook to fetch students for selection and class filtering.
  *
- * Actual schema — students:
+ * Actual schema: students:
  *   id, nis (unique), full_name, class_name, dorm_room,
  *   parent_contact, wali_kelas_id (FK→profiles)
  */

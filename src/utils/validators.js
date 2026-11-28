@@ -34,7 +34,7 @@ export function validateEndSummary(summaryMeds, summaryTreatment) {
  */
 export function validateVisitForm(data) {
   const errors = {};
-  if (!data.student_id) errors.student_id = 'Santri wajib dipilih.';
+  if (!data.student_id) errors.student_id = 'Siswa wajib dipilih.';
   if (!data.symptoms?.trim()) errors.symptoms = 'Gejala / keluhan wajib diisi.';
   return errors;
 }

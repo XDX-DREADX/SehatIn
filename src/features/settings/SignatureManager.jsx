@@ -7,7 +7,7 @@ const MAX_SIZE_BYTES = 2 * 1024 * 1024; // 2 MB
 const ALLOWED_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 
 /**
- * SignatureManager — Allows Dokter, Wali Kelas, and Kesiswaan to draw or upload
+ * SignatureManager: Allows Dokter, Wali Kelas, and Kesiswaan to draw or upload
  * their digital signature, stored in the `signatures` bucket and linked on `profiles.signature_url`.
  */
 export default function SignatureManager() {
@@ -170,7 +170,7 @@ export default function SignatureManager() {
             Tanda Tangan Digital
           </h2>
           <p className="mt-1 text-xs text-neutral-500">
-            Digunakan secara otomatis pada dokumen cetak Surat Izin Pulang Santri.
+            Digunakan secara otomatis pada dokumen cetak Surat Izin Pulang Siswa.
           </p>
         </div>
 

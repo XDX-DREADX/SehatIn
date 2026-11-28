@@ -22,7 +22,7 @@ const ROLE_DEFAULT_EMAIL = {
 };
 
 /**
- * PasswordVerification — Login State 3.
+ * PasswordVerification: Login State 3.
  * Verifies user credentials via Supabase Auth with Show Password toggle.
  */
 export default function PasswordVerification({

@@ -4,7 +4,7 @@ import { Play, Pause } from 'lucide-react';
 const WAVE_HEIGHTS = [35, 65, 45, 90, 60, 80, 40, 75, 95, 50, 70, 85, 45, 65, 55, 80, 40, 60];
 
 /**
- * VoiceNotePlayer — Waveform audio player inside a chat message bubble.
+ * VoiceNotePlayer: Waveform audio player inside a chat message bubble.
  */
 export default function VoiceNotePlayer({ src, isOwn = false }) {
   const audioRef = useRef(null);

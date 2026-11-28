@@ -6,7 +6,7 @@ import { VISIT_STATUS_LABELS, VISIT_STATUS_COLORS } from '@/utils/constants';
 import { formatDateID, formatTimeWIB, getInitials } from '@/utils/formatters';
 
 /**
- * VisitDetailDrawer — View visit details & update status (Admin UKS / Dokter).
+ * VisitDetailDrawer: View visit details & update status (Admin UKS / Dokter).
  */
 export default function VisitDetailDrawer({ visit, onClose, canEdit, onUpdated }) {
   const [status, setStatus] = useState(visit?.status || 'observasi');
@@ -80,10 +80,10 @@ export default function VisitDetailDrawer({ visit, onClose, canEdit, onUpdated }
               </div>
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-semibold text-neutral-900">
-                  {student?.full_name || 'Santri'}
+                  {student?.full_name || 'Siswa'}
                 </p>
                 <p className="text-xs text-neutral-500">
-                  NIS {student?.nis || '—'} · {student?.class_name || '—'} · {student?.dorm_room || '—'}
+                  NIS {student?.nis || ''} · {student?.class_name || ''} · {student?.dorm_room || ''}
                 </p>
               </div>
               <span
@@ -101,7 +101,7 @@ export default function VisitDetailDrawer({ visit, onClose, canEdit, onUpdated }
                   Suhu Tubuh
                 </div>
                 <p className="mt-1 font-serif text-xl font-semibold tabular-nums text-neutral-900">
-                  {activeVisit.vital_temp ? `${activeVisit.vital_temp}°C` : '—'}
+                  {activeVisit.vital_temp ? `${activeVisit.vital_temp}°C` : ''}
                 </p>
               </div>
               <div className="rounded-xl border border-border p-3.5">
@@ -110,7 +110,7 @@ export default function VisitDetailDrawer({ visit, onClose, canEdit, onUpdated }
                   Tekanan Darah
                 </div>
                 <p className="mt-1 font-serif text-xl font-semibold tabular-nums text-neutral-900">
-                  {activeVisit.vital_bp || '—'}
+                  {activeVisit.vital_bp || ''}
                 </p>
               </div>
             </div>
@@ -126,13 +126,13 @@ export default function VisitDetailDrawer({ visit, onClose, canEdit, onUpdated }
                 <p className="mt-1 text-xs text-neutral-700">
                   {activeVisit.check_in_time
                     ? `${formatDateID(activeVisit.check_in_time)} · ${formatTimeWIB(activeVisit.check_in_time)}`
-                    : '—'}
+                    : ''}
                 </p>
               </div>
               <div>
                 <p className="text-xs font-medium text-neutral-400">Kontak Orang Tua</p>
                 <p className="mt-1 text-xs tabular-nums text-neutral-700">
-                  {student?.parent_contact || '—'}
+                  {student?.parent_contact || ''}
                 </p>
               </div>
             </div>

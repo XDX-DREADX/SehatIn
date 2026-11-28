@@ -3,7 +3,7 @@ import { getInitials } from '@/utils/formatters';
 import { VISIT_STATUS_COLORS, VISIT_STATUS_LABELS } from '@/utils/constants';
 
 /**
- * TodayPatientsTable — Displays today's sick students sorted newest first.
+ * TodayPatientsTable: Displays today's sick students sorted newest first.
  */
 export default function TodayPatientsTable({ visits = [], loading = false }) {
   return (
@@ -38,7 +38,7 @@ export default function TodayPatientsTable({ visits = [], loading = false }) {
           <table className="w-full text-left text-sm">
             <thead>
               <tr className="border-b border-border text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
-                <th className="pb-2.5 pr-3">Santri</th>
+                <th className="pb-2.5 pr-3">Siswa</th>
                 <th className="pb-2.5 pr-3">Keluhan</th>
                 <th className="pb-2.5 pr-3">Masuk</th>
                 <th className="pb-2.5 text-right">Status</th>
@@ -54,7 +54,7 @@ export default function TodayPatientsTable({ visits = [], loading = false }) {
                       hour: '2-digit',
                       minute: '2-digit',
                     })
-                  : '—';
+                  : '';
 
                 return (
                   <tr key={visit.id} className="transition-colors hover:bg-canvas/50">
@@ -65,10 +65,10 @@ export default function TodayPatientsTable({ visits = [], loading = false }) {
                         </div>
                         <div className="min-w-0">
                           <p className="truncate text-xs font-semibold text-neutral-900">
-                            {student?.full_name || 'Santri'}
+                            {student?.full_name || 'Siswa'}
                           </p>
                           <p className="truncate text-[11px] text-neutral-400">
-                            {student?.class_name || '—'} · {student?.dorm_room || '—'}
+                            {student?.class_name || ''} · {student?.dorm_room || ''}
                           </p>
                         </div>
                       </div>

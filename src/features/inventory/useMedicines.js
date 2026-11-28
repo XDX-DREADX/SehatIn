@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase/client';
 /**
  * Hook to fetch and manage medicines (Data Obat / Inventaris UKS).
  *
- * Actual schema — medicines:
+ * Actual schema: medicines:
  *   id, kode_obat (unique), name, category, current_stock, min_stock, unit, expiry_date
  */
 export function useMedicines(filters = {}) {

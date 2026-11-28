@@ -2,7 +2,7 @@ import { Search } from 'lucide-react';
 import { MEDICINE_CATEGORIES } from '@/utils/constants';
 
 /**
- * MedicineFilterBar — Category pills and search input for medicines.
+ * MedicineFilterBar: Category pills and search input for medicines.
  */
 export default function MedicineFilterBar({
   activeCategory,

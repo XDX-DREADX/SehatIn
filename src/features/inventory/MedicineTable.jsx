@@ -7,7 +7,7 @@ function isExpiringSoon(dateStr) {
 }
 
 function formatMonthYear(dateStr) {
-  if (!dateStr) return '—';
+  if (!dateStr) return '';
   return new Date(dateStr).toLocaleDateString('id-ID', {
     month: 'short',
     year: 'numeric',
@@ -15,7 +15,7 @@ function formatMonthYear(dateStr) {
 }
 
 /**
- * MedicineTable — Complete inventory table.
+ * MedicineTable: Complete inventory table.
  * Actions (+, -, Update) are strictly active ONLY when canEdit === true (Admin UKS & Dokter).
  */
 export default function MedicineTable({
@@ -77,7 +77,7 @@ export default function MedicineTable({
                     </p>
                   </td>
                   <td className="px-4 py-3.5 text-xs text-neutral-600">
-                    {med.category || '—'}
+                    {med.category || ''}
                   </td>
                   <td className="min-w-[160px] px-4 py-3.5">
                     <div className="flex items-baseline gap-1.5 text-xs">

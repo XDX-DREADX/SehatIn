@@ -7,7 +7,7 @@ import { getInitials } from '@/utils/formatters';
 import { ROLE_LABELS } from '@/utils/constants';
 
 /**
- * ProfileForm — Edit full_name, nip_username, and upload avatar to Supabase Storage.
+ * ProfileForm: Edit full_name, nip_username, and upload avatar to Supabase Storage.
  */
 export default function ProfileForm() {
   const { user, profile, refreshProfile } = useAuth();

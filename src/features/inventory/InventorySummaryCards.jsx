@@ -1,5 +1,5 @@
 /**
- * InventorySummaryCards — 4 KPI cards at top of Data Obat.
+ * InventorySummaryCards: 4 KPI cards at top of Data Obat.
  */
 export default function InventorySummaryCards({
   totalItems = 0,

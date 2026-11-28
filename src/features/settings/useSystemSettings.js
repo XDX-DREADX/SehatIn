@@ -28,7 +28,7 @@ function readCachedHours() {
 }
 
 /**
- * useSystemSettings — Syncs bed_capacity and uks_hours with public.system_settings
+ * useSystemSettings: Syncs bed_capacity and uks_hours with public.system_settings
  * in real-time via Supabase Realtime, with localStorage cache for instant paint.
  */
 export function useSystemSettings() {

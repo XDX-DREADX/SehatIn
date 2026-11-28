@@ -12,7 +12,7 @@ import { useAuth } from '@/lib/supabase/hooks/useAuth';
 import { ROLES, ROLE_LABELS, getHomePath } from '@/utils/constants';
 
 /**
- * LoginPage — Multi-Step Interactive Authentication
+ * LoginPage: Multi-Step Interactive Authentication
  * State 1: Pilih Peran (Kesiswaan, Dokter, Admin UKS, Wali Kelas, Tata Usaha)
  * State 2B: Pilih 1 dari 6 Kartu Dokter (khusus peran Dokter)
  * State 3: Verifikasi Kata Sandi (dengan Show Password & validasi role)

@@ -5,7 +5,7 @@ import { useRealtimeSubscription } from '@/lib/supabase/hooks/useRealtimeSubscri
 /**
  * Hook for real-time chat messages within a consultation.
  *
- * Actual schema — chat_messages:
+ * Actual schema: chat_messages:
  *   id, consultation_id (FK→consultations),
  *   sender_id (FK→profiles), message (text), media_url (text), created_at
  */

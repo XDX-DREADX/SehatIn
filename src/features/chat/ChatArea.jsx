@@ -8,7 +8,7 @@ import MessageBubble from './MessageBubble';
 import VoiceNoteRecorder from './VoiceNoteRecorder';
 
 /**
- * ChatArea — Center pane for Realtime Live Chat with Image & Voice Note uploads.
+ * ChatArea: Center pane for Realtime Live Chat with Image & Voice Note uploads.
  */
 export default function ChatArea({
   consultation,
@@ -140,7 +140,7 @@ export default function ChatArea({
           <div>
             <div className="flex items-center gap-2">
               <p className="text-sm font-semibold text-neutral-900">
-                {student?.full_name || 'Santri'}
+                {student?.full_name || 'Siswa'}
               </p>
               <span className="font-mono text-xs text-neutral-400">{shortCode}</span>
             </div>
@@ -211,11 +211,11 @@ export default function ChatArea({
           </p>
           <p className="mt-1">
             <span className="font-medium">Saran Obat:</span>{' '}
-            {consultation.summary_meds || '—'}
+            {consultation.summary_meds || ''}
           </p>
           <p className="mt-0.5">
             <span className="font-medium">Saran Perlakuan:</span>{' '}
-            {consultation.summary_treatment || '—'}
+            {consultation.summary_treatment || ''}
           </p>
         </div>
       ) : (
@@ -265,7 +265,7 @@ export default function ChatArea({
               placeholder={
                 canSendMessage
                   ? 'Tulis pesan...'
-                  : 'Mode pantau — hanya Admin UKS & Dokter dapat mengirim pesan'
+                  : 'Mode pantau: hanya Admin UKS & Dokter dapat mengirim pesan'
               }
               className="flex-1 rounded-xl border border-border bg-canvas/50 px-3.5 py-2 text-xs text-neutral-900 placeholder:text-neutral-400 focus:border-sage-500 focus:bg-surface focus:outline-none sm:text-sm"
             />

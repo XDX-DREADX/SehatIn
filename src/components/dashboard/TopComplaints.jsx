@@ -9,7 +9,7 @@ const COMPLAINT_GROUPS = [
 ];
 
 /**
- * TopComplaints — Horizontal progress bar breakdown of symptoms.
+ * TopComplaints: Horizontal progress bar breakdown of symptoms.
  */
 export default function TopComplaints({ visits = [] }) {
   const { items, maxCount, topInsight } = useMemo(() => {

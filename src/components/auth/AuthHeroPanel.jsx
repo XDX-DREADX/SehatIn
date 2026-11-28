@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase/client';
 import { formatNumber } from '@/utils/formatters';
 
 /**
- * AuthHeroPanel — Left-column visual card on the Login page.
+ * AuthHeroPanel: Left-column visual card on the Login page.
  * Displays dynamic, real-time counts of partner doctors and students from Supabase.
  */
 export default function AuthHeroPanel() {
@@ -92,24 +92,24 @@ export default function AuthHeroPanel() {
       {/* Bottom Copy & Real-Time Metrics */}
       <div className="relative z-10 mt-auto pt-12">
         <h2 className="font-serif text-3xl font-medium leading-tight tracking-tight text-white sm:text-4xl">
-          Kesehatan santri asrama, terpantau dalam satu alur.
+          Kesehatan siswa asrama, terpantau dalam satu alur.
         </h2>
         <p className="mt-4 max-w-md text-sm leading-relaxed text-sage-100/85">
-          Kunjungan UKS, konsultasi dokter, stok obat, hingga izin pulang — terhubung antara UKS, dokter, wali kelas, kesiswaan, dan TU.
+          Kunjungan UKS, konsultasi dokter, stok obat, hingga izin pulang, terhubung antara UKS, dokter, wali kelas, kesiswaan, dan TU.
         </p>
 
         <div className="mt-8 grid grid-cols-2 gap-6 border-t border-white/15 pt-6">
           <div>
             <p className="font-serif text-2xl font-semibold tabular-nums text-white sm:text-3xl">
-              {stats.doctorCount === null ? '—' : formatNumber(stats.doctorCount)}
+              {stats.doctorCount === null ? '' : formatNumber(stats.doctorCount)}
             </p>
             <p className="mt-0.5 text-xs text-sage-200/80">Dokter mitra</p>
           </div>
           <div>
             <p className="font-serif text-2xl font-semibold tabular-nums text-white sm:text-3xl">
-              {stats.studentCount === null ? '—' : formatNumber(stats.studentCount)}
+              {stats.studentCount === null ? '' : formatNumber(stats.studentCount)}
             </p>
-            <p className="mt-0.5 text-xs text-sage-200/80">Santri terdaftar</p>
+            <p className="mt-0.5 text-xs text-sage-200/80">Siswa terdaftar</p>
           </div>
         </div>
       </div>

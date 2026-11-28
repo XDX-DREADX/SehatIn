@@ -2,7 +2,7 @@ import { Search, ArrowUpDown, GraduationCap } from 'lucide-react';
 import { VISIT_STATUS, VISIT_STATUS_LABELS } from '@/utils/constants';
 
 /**
- * VisitFilterBar — Search input, class filter, sort toggle, and status filter tabs with counts.
+ * VisitFilterBar: Search input, class filter, sort toggle, and status filter tabs with counts.
  */
 export default function VisitFilterBar({
   search,
@@ -26,7 +26,7 @@ export default function VisitFilterBar({
             type="text"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
-            placeholder="Cari nama santri, NIS, kelas, atau keluhan..."
+            placeholder="Cari nama siswa, NIS, kelas, atau keluhan..."
             className="w-full rounded-xl border border-border bg-surface py-2.5 pl-10 pr-4 text-sm text-neutral-800 placeholder:text-neutral-400 focus:border-sage-500 focus:outline-none focus:ring-2 focus:ring-sage-500/20"
           />
         </div>

@@ -64,7 +64,7 @@ function DigitalQrMatrix({ seed = '' }) {
 }
 
 /**
- * DigitalSealStamp — Official UKS SehatIn vector stamp.
+ * DigitalSealStamp: Official UKS SehatIn vector stamp.
  */
 function DigitalSealStamp() {
   return (
@@ -139,7 +139,7 @@ function SignatureSlot({ title, name, signatureUrl, signed }) {
 
       <div className="w-full border-t border-neutral-400 pt-1.5 min-h-[3.25rem]">
         <p className="text-[11px] font-semibold leading-snug text-neutral-900">
-          {name || (signed ? title : '—')}
+          {name || (signed ? title : '')}
         </p>
         <p className="mt-0.5 text-[10px] text-sage-700">
           {signed ? 'Ditandatangani secara digital' : '\u00A0'}
@@ -150,7 +150,7 @@ function SignatureSlot({ title, name, signatureUrl, signed }) {
 }
 
 /**
- * PermitPrintView — Official printable return permit letter for Tata Usaha
+ * PermitPrintView: Official printable return permit letter for Tata Usaha
  * with Digital Artificial Sign (QR Code, vector seal, and dynamic signatures for
  * Dokter UKS, Wali Kelas, and Kesiswaan).
  * Uses bounded viewport Flexbox layout (max-h-[90vh] flex flex-col overflow-hidden)
@@ -164,7 +164,7 @@ export default function PermitPrintView({ permit, onClose, onPrinted }) {
 
   const student = activePermit?.visit?.students;
   const waliProfile = activePermit?.wali_approver || student?.wali_kelas;
-  const contactPhone = activePermit?.parent_phone || student?.parent_contact || '—';
+  const contactPhone = activePermit?.parent_phone || student?.parent_contact || '';
   const shortCode = activePermit ? `IZN-${activePermit.id.slice(0, 6).toUpperCase()}` : '';
   const digitalHash = activePermit
     ? `SIG-${activePermit.id.replace(/-/g, '').slice(0, 12).toUpperCase()}`
@@ -215,7 +215,7 @@ export default function PermitPrintView({ permit, onClose, onPrinted }) {
             <div className="print-letter-sheet rounded-xl border border-border bg-white p-6 text-neutral-900 sm:p-8 print:rounded-none print:border-0 print:p-0">
               <div className="border-b-2 border-neutral-800 pb-4 text-center">
                 <h2 className="font-serif text-xl font-bold tracking-wide">
-                  UNIT KESEHATAN SANTRI (SehatIn)
+                  UNIT KESEHATAN SISWA (SehatIn)
                 </h2>
                 <p className="mt-1 text-xs text-neutral-500">
                   SURAT KETERANGAN IZIN PULANG SAKIT · NO: {shortCode}
@@ -225,20 +225,20 @@ export default function PermitPrintView({ permit, onClose, onPrinted }) {
               <div className="mt-6 space-y-4 text-sm leading-relaxed">
                 <p>
                   Berdasarkan pemeriksaan medis dan persetujuan berjenjang (Dokter UKS, Wali Kelas,
-                  dan Kesiswaan), dengan ini diberikan izin pulang kepada santri:
+                  dan Kesiswaan), dengan ini diberikan izin pulang kepada siswa:
                 </p>
 
                 <table className="w-full text-xs">
                   <tbody className="divide-y divide-border/60">
                     <tr>
-                      <td className="w-40 py-2 text-neutral-500">Nama Santri</td>
-                      <td className="py-2 font-semibold">: {student?.full_name || '—'}</td>
+                      <td className="w-40 py-2 text-neutral-500">Nama Siswa</td>
+                      <td className="py-2 font-semibold">: {student?.full_name || ''}</td>
                     </tr>
                     <tr>
                       <td className="py-2 text-neutral-500">NIS / Kelas / Kamar</td>
                       <td className="py-2">
-                        : {student?.nis || '—'} · {student?.class_name || '—'} ·{' '}
-                        {student?.dorm_room || '—'}
+                        : {student?.nis || ''} · {student?.class_name || ''} ·{' '}
+                        {student?.dorm_room || ''}
                       </td>
                     </tr>
                     <tr>
@@ -248,19 +248,19 @@ export default function PermitPrintView({ permit, onClose, onPrinted }) {
                     <tr>
                       <td className="py-2 text-neutral-500">Tanggal Pulang</td>
                       <td className="py-2">
-                        : {activePermit.return_date ? formatShortDate(activePermit.return_date) : '—'}
+                        : {activePermit.return_date ? formatShortDate(activePermit.return_date) : ''}
                       </td>
                     </tr>
                     <tr>
                       <td className="py-2 text-neutral-500">Estimasi Kembali</td>
                       <td className="py-2">
-                        : {activePermit.est_back_date ? formatShortDate(activePermit.est_back_date) : '—'}
+                        : {activePermit.est_back_date ? formatShortDate(activePermit.est_back_date) : ''}
                       </td>
                     </tr>
                     <tr>
                       <td className="py-2 text-neutral-500">Penjemput / Kontak Ortu</td>
                       <td className="py-2">
-                        : {activePermit.pickup_person || '—'} ({contactPhone})
+                        : {activePermit.pickup_person || ''} ({contactPhone})
                       </td>
                     </tr>
                   </tbody>
@@ -314,7 +314,7 @@ export default function PermitPrintView({ permit, onClose, onPrinted }) {
                 activePermit.status === 'pending_tu' ||
                 activePermit.status === 'approved') && (
                 <p className="mt-3 text-right text-[10px] text-neutral-500">
-                  Dicetak oleh Tata Usaha: {activePermit.tu_printer?.full_name || 'Petugas TU'} — tanpa tanda tangan
+                  Dicetak oleh Tata Usaha: {activePermit.tu_printer?.full_name || 'Petugas TU'} (tanpa tanda tangan)
                 </p>
               )}
             </div>

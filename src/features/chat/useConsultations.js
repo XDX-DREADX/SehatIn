@@ -4,9 +4,9 @@ import { supabase } from '@/lib/supabase/client';
 /**
  * Hook to fetch and manage consultations (Konsultasi / Telemedis).
  *
- * Actual schema — consultations:
+ * Actual schema: consultations:
  *   id, visit_id (FK→visits ON DELETE CASCADE), doctor_id (FK→profiles),
- *   open_question (text — null for live chat, filled for open question),
+ *   open_question (text: null for live chat, filled for open question),
  *   status (consult_status enum: active|finished),
  *   summary_meds, summary_treatment,
  *   started_at, ended_at

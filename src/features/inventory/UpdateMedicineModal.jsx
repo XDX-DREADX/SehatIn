@@ -4,7 +4,7 @@ import AnimatedModal from '@/components/ui/AnimatedModal';
 import { supabase } from '@/lib/supabase/client';
 
 /**
- * UpdateMedicineModal — Update stock, minimum threshold, and expiry date.
+ * UpdateMedicineModal: Update stock, minimum threshold, and expiry date.
  */
 export default function UpdateMedicineModal({ medicine, onClose, onUpdated }) {
   const [currentStock, setCurrentStock] = useState(0);

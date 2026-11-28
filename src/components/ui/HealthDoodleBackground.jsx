@@ -1,5 +1,5 @@
 /**
- * HealthDoodleBackground — Minimalist line-art health & dorm SVG doodles
+ * HealthDoodleBackground: Minimalist line-art health & dorm SVG doodles
  * rendered behind the entire app interface with gentle ambient animations.
  * Uses Sage Green (#7A907C) at subtle opacity in Light Mode and (#8FA891) in Dark Mode.
  */
@@ -9,7 +9,7 @@ export default function HealthDoodleBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden text-[#7A907C] opacity-[0.075] select-none dark:text-[#8FA891] dark:opacity-[0.05] print:hidden"
     >
-      {/* 1. Stetoskop — Top Left */}
+      {/* 1. Stetoskop: Top Left */}
       <svg
         viewBox="0 0 120 120"
         fill="none"
@@ -26,7 +26,7 @@ export default function HealthDoodleBackground() {
         <circle cx="84" cy="64" r="3" />
       </svg>
 
-      {/* 2. Garis Detak Jantung / EKG — Top Center-Right */}
+      {/* 2. Garis Detak Jantung / EKG: Top Center-Right */}
       <svg
         viewBox="0 0 280 70"
         fill="none"
@@ -42,7 +42,7 @@ export default function HealthDoodleBackground() {
         />
       </svg>
 
-      {/* 3. Kapsul Obat — Middle Left */}
+      {/* 3. Kapsul Obat: Middle Left */}
       <svg
         viewBox="0 0 100 100"
         fill="none"
@@ -57,7 +57,7 @@ export default function HealthDoodleBackground() {
         <path d="M44 28a12 12 0 0 1 12 4" />
       </svg>
 
-      {/* 4. Palang Medis — Upper Middle */}
+      {/* 4. Palang Medis: Upper Middle */}
       <svg
         viewBox="0 0 80 80"
         fill="none"
@@ -70,7 +70,7 @@ export default function HealthDoodleBackground() {
         <path d="M32 12h16v20h20v16H48v20H32V48H12V32h20V12z" />
       </svg>
 
-      {/* 5. Termometer — Middle Right */}
+      {/* 5. Termometer: Middle Right */}
       <svg
         viewBox="0 0 100 120"
         fill="none"
@@ -88,7 +88,7 @@ export default function HealthDoodleBackground() {
         <line x1="62" y1="52" x2="70" y2="52" />
       </svg>
 
-      {/* 6. Daun Herbal — Bottom Left */}
+      {/* 6. Daun Herbal: Bottom Left */}
       <svg
         viewBox="0 0 120 120"
         fill="none"
@@ -103,7 +103,7 @@ export default function HealthDoodleBackground() {
         <path d="M44 76l-4-16M58 62l16 4M54 66l-4-14" />
       </svg>
 
-      {/* 7. Stetoskop Kecil / Palang & EKG — Bottom Right */}
+      {/* 7. Stetoskop Kecil / Palang & EKG: Bottom Right */}
       <svg
         viewBox="0 0 180 90"
         fill="none"
@@ -118,7 +118,7 @@ export default function HealthDoodleBackground() {
         <path d="M144 37v22M133 48h22" />
       </svg>
 
-      {/* 8. Daun Herbal Kecil — Top Right Corner */}
+      {/* 8. Daun Herbal Kecil: Top Right Corner */}
       <svg
         viewBox="0 0 100 100"
         fill="none"

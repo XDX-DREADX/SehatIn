@@ -20,7 +20,7 @@ function getStatusPillClass(status) {
 }
 
 /**
- * PermitQueueList — Left column queue with dynamic "Menunggu tindakan Anda" counter,
+ * PermitQueueList: Left column queue with dynamic "Menunggu tindakan Anda" counter,
  * plus multi-select checkboxes & bulk delete action for authorized roles.
  */
 export default function PermitQueueList({
@@ -138,7 +138,7 @@ export default function PermitQueueList({
 
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-xs font-semibold text-neutral-900">
-                    {student?.full_name || 'Santri'}
+                    {student?.full_name || 'Siswa'}
                   </p>
                   <p className="mt-0.5 truncate text-[11px] text-neutral-500">
                     {permit.medical_reason}

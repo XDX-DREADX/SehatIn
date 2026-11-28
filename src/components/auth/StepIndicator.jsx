@@ -2,7 +2,7 @@ import { Check } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 /**
- * StepIndicator — Displays the multi-step progress at the top of the login card.
+ * StepIndicator: Displays the multi-step progress at the top of the login card.
  * Smoothly animates active indicator transitions, completion checkmarks, and connector lines.
  */
 export default function StepIndicator({ currentStep, isDoctorFlow }) {

@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase/client';
 import { validateEndSummary } from '@/utils/validators';
 
 /**
- * EndSummaryModal — Strictly for Doctors to close a consultation session.
+ * EndSummaryModal: Strictly for Doctors to close a consultation session.
  * Requires summary_meds (Saran Pemberian Obat) & summary_treatment (Saran Perlakuan).
  */
 export default function EndSummaryModal({ open, consultation, onClose, onClosed }) {
@@ -18,7 +18,7 @@ export default function EndSummaryModal({ open, consultation, onClose, onClosed 
   if (consultation) lastConsultationRef.current = consultation;
   const activeConsultation = consultation || lastConsultationRef.current;
 
-  const studentName = activeConsultation?.visit?.students?.full_name || 'Santri';
+  const studentName = activeConsultation?.visit?.students?.full_name || 'Siswa';
 
   const handleSubmit = async (e) => {
     e.preventDefault();

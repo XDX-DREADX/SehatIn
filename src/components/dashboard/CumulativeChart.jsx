@@ -16,7 +16,7 @@ const DAY_NAMES = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
 const MONTH_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 
 /**
- * CumulativeChart — Combo Bar (Sakit) + Smooth Line (Sembuh) chart.
+ * CumulativeChart: Combo Bar (Sakit) + Smooth Line (Sembuh) chart.
  * Aggregates data directly from visits records based on Weekly / Monthly / Yearly period.
  */
 export default function CumulativeChart({ visits = [] }) {
@@ -117,7 +117,7 @@ export default function CumulativeChart({ visits = [] }) {
           <h2 className="font-serif text-lg font-semibold text-neutral-900">
             Data Akumulatif Pasien
           </h2>
-          <p className="text-xs text-neutral-500">Santri sakit vs. sembuh</p>
+          <p className="text-xs text-neutral-500">Siswa sakit vs. sembuh</p>
         </div>
 
         {/* Period Segmented Control */}

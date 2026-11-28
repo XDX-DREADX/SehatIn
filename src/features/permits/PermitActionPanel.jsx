@@ -5,7 +5,7 @@ import { useAuth } from '@/lib/supabase/hooks/useAuth';
 import { PERMIT_STATUS_LABELS } from '@/utils/constants';
 
 /**
- * PermitActionPanel — Contextual approval/print controls based on active stage and role.
+ * PermitActionPanel: Contextual approval/print controls based on active stage and role.
  * Supports both authenticated roles (kesiswaan, dokter, admin_uks, wali_kelas, tu) and direct access actors
  * (wali_kelas, tu) on PermitDirectAccessPage.
  */

@@ -1,7 +1,7 @@
 import { Users, BedDouble, MessageCircle, AlertTriangle } from 'lucide-react';
 
 /**
- * StatCards — 4 main KPI cards on the Dashboard.
+ * StatCards: 4 main KPI cards on the Dashboard.
  */
 export default function StatCards({
   todayCount = 0,

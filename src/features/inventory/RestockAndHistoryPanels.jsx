@@ -1,7 +1,7 @@
 import { ArrowUp, ArrowDown } from 'lucide-react';
 
 /**
- * RestockAndHistoryPanels — Bottom 2-column summary panels:
+ * RestockAndHistoryPanels: Bottom 2-column summary panels:
  * Left: Perlu Restock (current_stock <= min_stock)
  * Right: Riwayat Perubahan (session adjustments)
  */

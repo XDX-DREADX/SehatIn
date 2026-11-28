@@ -25,7 +25,7 @@ function getDateGroupLabel(isoDate) {
 }
 
 /**
- * VisitTable — Date-grouped table of student visits to UKS.
+ * VisitTable: Date-grouped table of student visits to UKS.
  */
 export default function VisitTable({ visits = [], loading = false, onSelectVisit }) {
   const grouped = useMemo(() => {
@@ -64,7 +64,7 @@ export default function VisitTable({ visits = [], loading = false, onSelectVisit
             <tr className="border-b border-border bg-canvas/50 text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
               <th className="px-4 py-3">No. Kunjungan</th>
               <th className="px-4 py-3">Waktu</th>
-              <th className="px-4 py-3">Santri</th>
+              <th className="px-4 py-3">Siswa</th>
               <th className="px-4 py-3">Kelas / Kamar</th>
               <th className="px-4 py-3">Keluhan &amp; Vital</th>
               <th className="px-4 py-3">Penangan</th>
@@ -92,7 +92,7 @@ export default function VisitTable({ visits = [], loading = false, onSelectVisit
                       hour: '2-digit',
                       minute: '2-digit',
                     })
-                  : '—';
+                  : '';
                 const shortCode = `KJ-${visit.id.slice(0, 6).toUpperCase()}`;
 
                 return (
@@ -119,20 +119,20 @@ export default function VisitTable({ visits = [], loading = false, onSelectVisit
                         </div>
                         <div className="min-w-0">
                           <p className="truncate text-xs font-semibold text-neutral-900">
-                            {student?.full_name || 'Santri'}
+                            {student?.full_name || 'Siswa'}
                           </p>
                           <p className="text-[11px] tabular-nums text-neutral-400">
-                            NIS {student?.nis || '—'}
+                            NIS {student?.nis || ''}
                           </p>
                         </div>
                       </div>
                     </td>
                     <td className="px-4 py-3.5">
                       <p className="text-xs font-medium text-neutral-800">
-                        {student?.class_name || '—'}
+                        {student?.class_name || ''}
                       </p>
                       <p className="text-[11px] text-neutral-400">
-                        {student?.dorm_room || '—'}
+                        {student?.dorm_room || ''}
                       </p>
                     </td>
                     <td className="max-w-[240px] px-4 py-3.5">
@@ -148,7 +148,7 @@ export default function VisitTable({ visits = [], loading = false, onSelectVisit
                       )}
                     </td>
                     <td className="px-4 py-3.5 text-xs text-neutral-600">
-                      {visit.profiles?.full_name || '—'}
+                      {visit.profiles?.full_name || ''}
                     </td>
                     <td className="px-4 py-3.5 text-right">
                       <span

@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
 /**
- * AnimatedModal — Fluid scale/fade dialog or slide-in drawer powered by Framer Motion.
+ * AnimatedModal: Fluid scale/fade dialog or slide-in drawer powered by Framer Motion.
  * Respects OS prefers-reduced-motion and supports Escape / backdrop close.
  */
 export default function AnimatedModal({

@@ -1,7 +1,7 @@
 import { motion, useReducedMotion } from 'framer-motion';
 
 /**
- * PageWrapper — adds safe top padding below the fixed CapsuleNav,
+ * PageWrapper: adds safe top padding below the fixed CapsuleNav,
  * consistent horizontal padding, and subtle fluid page entrance.
  */
 export default function PageWrapper({ children, className = '' }) {

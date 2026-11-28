@@ -10,7 +10,7 @@ const MATRIX_ROWS = [
     tu: false,
   },
   {
-    feature: 'Kelola Kunjungan Santri (Data Pasien)',
+    feature: 'Kelola Kunjungan Siswa (Data Pasien)',
     admin: true,
     doctor: true,
     kesiswaan: false,

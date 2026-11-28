@@ -23,7 +23,7 @@ const THEME_OPTIONS = [
 ];
 
 /**
- * ThemeSettings — 3-option theme selector inside Settings -> Tampilan.
+ * ThemeSettings: 3-option theme selector inside Settings -> Tampilan.
  */
 export default function ThemeSettings() {
   const { theme, resolvedTheme, setTheme } = useTheme();

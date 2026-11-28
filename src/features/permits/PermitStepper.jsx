@@ -32,7 +32,7 @@ function getStepState(status, stepIndex) {
 }
 
 /**
- * PermitStepper — 5-node visual stepper:
+ * PermitStepper: 5-node visual stepper:
  * Dokter -> Wali Kelas -> Kesiswaan -> Tata Usaha -> Pulang
  */
 export default function PermitStepper({ status }) {

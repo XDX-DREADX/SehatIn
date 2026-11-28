@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { supabase } from '@/lib/supabase/client';
 
 /**
- * useMasterData — Realtime hook for managing classes, dorm_rooms, and students
+ * useMasterData: Realtime hook for managing classes, dorm_rooms, and students
  * in the Settings Database Editor (and consuming master lists in dropdowns).
  */
 export function useMasterData() {

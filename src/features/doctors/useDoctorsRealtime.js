@@ -3,7 +3,7 @@ import { supabase } from '@/lib/supabase/client';
 import { fetchAllDoctors } from '@/lib/supabase/auth';
 
 /**
- * useDoctorsRealtime — Fetches all partner doctors and listens in real-time
+ * useDoctorsRealtime: Fetches all partner doctors and listens in real-time
  * to INSERT / UPDATE / DELETE changes on public.doctors (especially is_online).
  * Sorts online doctors first.
  */
@@ -51,7 +51,7 @@ export function useDoctorsRealtime() {
           setRawDoctors((prev) => {
             const idx = prev.findIndex((d) => d.profile_id === updated.profile_id);
             if (idx === -1) {
-              // New doctor row without profiles join — refetch full list
+              // New doctor row without profiles join: refetch full list
               fetchAllDoctors()
                 .then((fresh) => {
                   if (active) setRawDoctors(fresh);

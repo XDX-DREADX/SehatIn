@@ -5,7 +5,7 @@ import { supabase } from '@/lib/supabase/client';
 import { MEDICINE_CATEGORIES } from '@/utils/constants';
 
 /**
- * AddMedicineModal — Add a new medicine to public.medicines (Admin UKS & Dokter only).
+ * AddMedicineModal: Add a new medicine to public.medicines (Admin UKS & Dokter only).
  */
 export default function AddMedicineModal({ open, onClose, onCreated }) {
   const [form, setForm] = useState({

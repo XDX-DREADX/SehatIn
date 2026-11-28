@@ -25,10 +25,10 @@ function inferGrade(className = '') {
 }
 
 /**
- * DatabaseEditor — Full real-time CRUD interface for Admin UKS in Settings:
+ * DatabaseEditor: Full real-time CRUD interface for Admin UKS in Settings:
  *   1. Daftar Kelas (public.classes)
  *   2. Kamar Asrama (public.dorm_rooms)
- *   3. Anggota Kelas / Santri (public.students)
+ *   3. Anggota Kelas / Siswa (public.students)
  */
 export default function DatabaseEditor() {
   const { classes, dormRooms, students, loading, error: loadError, refetch } = useMasterData();
@@ -253,7 +253,7 @@ export default function DatabaseEditor() {
     const nis = studentForm.nis.trim();
     const full_name = studentForm.full_name.trim();
     if (!nis || !full_name) {
-      notify('error', 'NIS dan Nama Lengkap santri wajib diisi.');
+      notify('error', 'NIS dan Nama Lengkap siswa wajib diisi.');
       return;
     }
 
@@ -279,7 +279,7 @@ export default function DatabaseEditor() {
           .update(payload)
           .eq('id', editingStudentId);
         if (error) throw error;
-        notify('success', `Data santri "${full_name}" berhasil diperbarui.`);
+        notify('success', `Data siswa "${full_name}" berhasil diperbarui.`);
       } else {
         // Assign default wali kelas if available
         const { data: waliList } = await supabase
@@ -294,12 +294,12 @@ export default function DatabaseEditor() {
           wali_kelas_id: defaultWaliId,
         });
         if (error) throw error;
-        notify('success', `Santri "${full_name}" berhasil ditambahkan.`);
+        notify('success', `Siswa "${full_name}" berhasil ditambahkan.`);
       }
       resetStudentForm();
       await refetch();
     } catch (err) {
-      notify('error', err.message || 'Gagal menyimpan data santri.');
+      notify('error', err.message || 'Gagal menyimpan data siswa.');
     } finally {
       setSaving(false);
     }
@@ -308,7 +308,7 @@ export default function DatabaseEditor() {
   const handleDeleteStudent = async (s) => {
     if (
       !window.confirm(
-        `Hapus santri "${s.full_name}" (NIS ${s.nis})? Riwayat kunjungan terkait mungkin ikut terpengaruh.`
+        `Hapus siswa "${s.full_name}" (NIS ${s.nis})? Riwayat kunjungan terkait mungkin ikut terpengaruh.`
       )
     ) {
       return;
@@ -319,10 +319,10 @@ export default function DatabaseEditor() {
       const { error } = await supabase.from('students').delete().eq('id', s.id);
       if (error) throw error;
       if (editingStudentId === s.id) resetStudentForm();
-      notify('success', `Data santri "${s.full_name}" berhasil dihapus.`);
+      notify('success', `Data siswa "${s.full_name}" berhasil dihapus.`);
       await refetch();
     } catch (err) {
-      notify('error', err.message || 'Gagal menghapus data santri.');
+      notify('error', err.message || 'Gagal menghapus data siswa.');
     } finally {
       setSaving(false);
     }
@@ -337,7 +337,7 @@ export default function DatabaseEditor() {
             Database Editor (Master Kelas &amp; Kamar)
           </h2>
           <p className="mt-1 text-xs text-neutral-500">
-            Kelola data master kelas, kamar asrama, dan anggota santri secara real-time.
+            Kelola data master kelas, kamar asrama, dan anggota siswa secara real-time.
             Perubahan langsung sinkron ke dropdown kunjungan pasien &amp; perizinan.
           </p>
         </div>
@@ -350,7 +350,7 @@ export default function DatabaseEditor() {
             {dormRooms.length} Kamar
           </span>
           <span className="rounded-full bg-sage-100 px-2.5 py-1 font-semibold tabular-nums text-sage-800">
-            {students.length} Santri
+            {students.length} Siswa
           </span>
         </div>
       </div>
@@ -360,7 +360,7 @@ export default function DatabaseEditor() {
         {[
           { key: 'classes', label: 'Daftar Kelas', icon: GraduationCap },
           { key: 'dorms', label: 'Kamar Asrama', icon: BedDouble },
-          { key: 'students', label: 'Anggota Santri', icon: Users },
+          { key: 'students', label: 'Anggota Siswa', icon: Users },
         ].map((tab) => {
           const Icon = tab.icon;
           const active = subTab === tab.key;
@@ -484,7 +484,7 @@ export default function DatabaseEditor() {
                     <tr>
                       <th className="px-4 py-2.5">Nama Kelas</th>
                       <th className="px-4 py-2.5">Tingkat</th>
-                      <th className="px-4 py-2.5 text-center">Jumlah Santri</th>
+                      <th className="px-4 py-2.5 text-center">Jumlah Siswa</th>
                       <th className="px-4 py-2.5 text-right">Aksi</th>
                     </tr>
                   </thead>
@@ -505,7 +505,7 @@ export default function DatabaseEditor() {
                               {cls.name}
                             </td>
                             <td className="px-4 py-2.5 text-neutral-600">
-                              {cls.grade || inferGrade(cls.name) || '—'}
+                              {cls.grade || inferGrade(cls.name) || ''}
                             </td>
                             <td className="px-4 py-2.5 text-center tabular-nums text-neutral-700">
                               {count}
@@ -686,7 +686,7 @@ export default function DatabaseEditor() {
             </div>
           )}
 
-          {/* ─── TAB 3: ANGGOTA KELAS / SANTRI ─── */}
+          {/* ─── TAB 3: ANGGOTA KELAS / SISWA ─── */}
           {subTab === 'students' && (
             <div className="mt-5 space-y-5">
               <form
@@ -708,7 +708,7 @@ export default function DatabaseEditor() {
                 </div>
                 <div className="sm:col-span-5">
                   <label className="mb-1 block text-[11px] font-medium text-neutral-600">
-                    Nama Lengkap Santri *
+                    Nama Lengkap Siswa *
                   </label>
                   <input
                     type="text"
@@ -717,7 +717,7 @@ export default function DatabaseEditor() {
                     onChange={(e) =>
                       setStudentForm({ ...studentForm, full_name: e.target.value })
                     }
-                    placeholder="Nama lengkap santri"
+                    placeholder="Nama lengkap siswa"
                     className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs text-neutral-900 focus:border-sage-500 focus:outline-none"
                   />
                 </div>
@@ -748,7 +748,7 @@ export default function DatabaseEditor() {
                     }
                     className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs text-neutral-900 focus:border-sage-500 focus:outline-none"
                   >
-                    <option value="">-- Pilih kelas --</option>
+                    <option value="">Pilih kelas</option>
                     {classes.map((c) => (
                       <option key={c.id} value={c.id}>
                         {c.name}
@@ -769,7 +769,7 @@ export default function DatabaseEditor() {
                     }
                     className="w-full rounded-xl border border-border bg-surface px-3 py-2 text-xs text-neutral-900 focus:border-sage-500 focus:outline-none"
                   >
-                    <option value="">-- Pilih kamar asrama --</option>
+                    <option value="">Pilih kamar asrama</option>
                     {dormRooms.map((d) => {
                       const occ = dormStudentCounts[d.id] ?? dormStudentCounts[d.name] ?? 0;
                       return (
@@ -838,7 +838,7 @@ export default function DatabaseEditor() {
                   <thead className="sticky top-0 z-10 border-b border-border bg-canvas text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
                     <tr>
                       <th className="px-3.5 py-2.5">NIS</th>
-                      <th className="px-3.5 py-2.5">Nama Santri</th>
+                      <th className="px-3.5 py-2.5">Nama Siswa</th>
                       <th className="px-3.5 py-2.5">Kelas</th>
                       <th className="px-3.5 py-2.5">Kamar Asrama</th>
                       <th className="px-3.5 py-2.5">No. Telp Ortu</th>
@@ -849,7 +849,7 @@ export default function DatabaseEditor() {
                     {filteredStudents.length === 0 ? (
                       <tr>
                         <td colSpan={6} className="px-4 py-8 text-center text-neutral-400">
-                          Tidak ada data santri yang cocok.
+                          Tidak ada data siswa yang cocok.
                         </td>
                       </tr>
                     ) : (
@@ -862,13 +862,13 @@ export default function DatabaseEditor() {
                             {s.full_name}
                           </td>
                           <td className="px-3.5 py-2.5 text-neutral-700">
-                            {s.class_name || '—'}
+                            {s.class_name || ''}
                           </td>
                           <td className="px-3.5 py-2.5 text-neutral-700">
-                            {s.dorm_room || '—'}
+                            {s.dorm_room || ''}
                           </td>
                           <td className="px-3.5 py-2.5 tabular-nums text-neutral-600">
-                            {s.parent_contact || '—'}
+                            {s.parent_contact || ''}
                           </td>
                           <td className="px-3.5 py-2.5 text-right">
                             <div className="inline-flex items-center gap-1">
@@ -876,7 +876,7 @@ export default function DatabaseEditor() {
                                 type="button"
                                 onClick={() => handleEditStudent(s)}
                                 className="rounded-lg p-1.5 text-neutral-500 hover:bg-sage-50 hover:text-sage-700"
-                                title="Edit Santri"
+                                title="Edit Siswa"
                               >
                                 <Pencil className="h-3.5 w-3.5" />
                               </button>
@@ -885,7 +885,7 @@ export default function DatabaseEditor() {
                                 disabled={saving}
                                 onClick={() => handleDeleteStudent(s)}
                                 className="rounded-lg p-1.5 text-neutral-500 hover:bg-red-50 hover:text-red-600"
-                                title="Hapus Santri"
+                                title="Hapus Siswa"
                               >
                                 <Trash2 className="h-3.5 w-3.5" />
                               </button>

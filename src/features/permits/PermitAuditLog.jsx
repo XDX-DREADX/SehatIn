@@ -9,7 +9,7 @@ function formatLogTime(iso) {
 }
 
 /**
- * PermitAuditLog — Chronological audit trail derived from return_permits fields.
+ * PermitAuditLog: Chronological audit trail derived from return_permits fields.
  */
 export default function PermitAuditLog({ permit }) {
   if (!permit) return null;
@@ -65,10 +65,10 @@ export default function PermitAuditLog({ permit }) {
     });
   }
 
-  // Approved (final) — santri diizinkan pulang
+  // Approved (final): siswa diizinkan pulang
   if (permit.status === 'approved') {
     events.push({
-      label: `Santri telah pulang (${formatShortDate(permit.return_date)})`,
+      label: `Siswa telah pulang (${formatShortDate(permit.return_date)})`,
       time: formatLogTime(permit.updated_at),
       tone: 'sage',
     });

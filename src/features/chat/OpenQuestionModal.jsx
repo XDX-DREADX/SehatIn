@@ -6,7 +6,7 @@ import { useVisits } from '@/features/patients/useVisits';
 import { useDoctorsRealtime } from '@/features/doctors/useDoctorsRealtime';
 
 /**
- * OpenQuestionModal — Create a new Live Chat or Open Question consultation session.
+ * OpenQuestionModal: Create a new Live Chat or Open Question consultation session.
  */
 export default function OpenQuestionModal({ open, onClose, onCreated }) {
   const { visits } = useVisits();
@@ -21,7 +21,7 @@ export default function OpenQuestionModal({ open, onClose, onCreated }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!visitId || !doctorId) {
-      setError('Pilih kunjungan santri dan dokter tujuan.');
+      setError('Pilih kunjungan siswa dan dokter tujuan.');
       return;
     }
     if (isOpenQuestion && !questionText.trim()) {
@@ -102,7 +102,7 @@ export default function OpenQuestionModal({ open, onClose, onCreated }) {
 
         <div>
           <label className="mb-1.5 block text-xs font-medium text-neutral-700">
-            Kunjungan Santri *
+            Kunjungan Siswa *
           </label>
           <select
             required
@@ -110,10 +110,10 @@ export default function OpenQuestionModal({ open, onClose, onCreated }) {
             onChange={(e) => setVisitId(e.target.value)}
             className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-neutral-900 focus:border-sage-500 focus:outline-none"
           >
-            <option value="">-- Pilih pasien kunjungan --</option>
+            <option value="">Pilih pasien kunjungan</option>
             {visits.map((v) => (
               <option key={v.id} value={v.id}>
-                {v.students?.full_name || 'Santri'} — {v.symptoms}
+                {v.students?.full_name || 'Siswa'}: {v.symptoms}
               </option>
             ))}
           </select>
@@ -129,7 +129,7 @@ export default function OpenQuestionModal({ open, onClose, onCreated }) {
             onChange={(e) => setDoctorId(e.target.value)}
             className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-neutral-900 focus:border-sage-500 focus:outline-none"
           >
-            <option value="">-- Pilih dokter --</option>
+            <option value="">Pilih dokter</option>
             {doctors.map((d) => (
               <option key={d.profile_id} value={d.profile_id}>
                 {d.profiles?.full_name} ({d.is_online ? 'Online' : 'Offline'})

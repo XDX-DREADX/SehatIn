@@ -1,7 +1,7 @@
 import { Component } from 'react';
 
 /**
- * ErrorBoundary — Catches unexpected React render errors so the user
+ * ErrorBoundary: Catches unexpected React render errors so the user
  * never sees a silent blank screen and can reload cleanly.
  */
 export default class ErrorBoundary extends Component {

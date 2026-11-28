@@ -13,7 +13,7 @@ const ROLE_CARDS = [
   {
     role: ROLES.KESISWAAN,
     title: 'Kesiswaan',
-    description: 'Pantau santri & setujui izin pulang',
+    description: 'Pantau siswa & setujui izin pulang',
     icon: GraduationCap,
     featured: false,
   },
@@ -34,7 +34,7 @@ const ROLE_CARDS = [
   {
     role: ROLES.WALI_KELAS,
     title: 'Wali Kelas',
-    description: 'Setujui izin pulang santri kelas Anda',
+    description: 'Setujui izin pulang siswa kelas Anda',
     icon: UserCheck,
     featured: false,
   },
@@ -48,7 +48,7 @@ const ROLE_CARDS = [
 ];
 
 /**
- * RoleSelector — Login State 1.
+ * RoleSelector: Login State 1.
  * Displays 5 role cards (Kesiswaan, Dokter, Admin UKS, Wali Kelas, Tata Usaha).
  */
 export default function RoleSelector({ onSelectRole }) {

@@ -1,7 +1,7 @@
 import { getInitials } from '@/utils/formatters';
 
 /**
- * DoctorSchedule — Displays the 6 partner doctors with Green (Online) / Red (Offline) indicators.
+ * DoctorSchedule: Displays the 6 partner doctors with Green (Online) / Red (Offline) indicators.
  */
 export default function DoctorSchedule({ doctors = [], loading = false }) {
   const todayLabel = new Date().toLocaleDateString('id-ID', {

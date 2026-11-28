@@ -3,7 +3,7 @@ import { useDoctorsRealtime } from '@/features/doctors/useDoctorsRealtime';
 import { getInitials } from '@/utils/formatters';
 
 /**
- * DoctorGrid — Login State 2B (Khusus Dokter).
+ * DoctorGrid: Login State 2B (Khusus Dokter).
  * Fetches and displays 6 doctor cards from public.doctors joined with public.profiles,
  * with live Supabase Realtime updates on is_online.
  */

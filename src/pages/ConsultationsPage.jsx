@@ -238,7 +238,7 @@ export default function ConsultationsPage() {
                 <>
                   Seluruh riwayat pesan konsultasi milik{' '}
                   <strong className="text-neutral-800">
-                    {deleteTarget?.visit?.students?.full_name || 'santri ini'}
+                    {deleteTarget?.visit?.students?.full_name || 'siswa ini'}
                   </strong>{' '}
                   akan dihapus permanen dari sistem.
                 </>

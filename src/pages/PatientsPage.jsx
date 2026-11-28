@@ -81,7 +81,7 @@ export default function PatientsPage() {
             Data Pasien
           </h1>
           <p className="mt-1 text-sm text-neutral-500">
-            Seluruh kunjungan santri ke UKS, otomatis diurutkan dari input terbaru.
+            Seluruh kunjungan siswa ke UKS, otomatis diurutkan dari input terbaru.
           </p>
         </div>
 

@@ -11,7 +11,7 @@ const SETTINGS_TABS = [
 ];
 
 /**
- * SettingsNav — Internal vertical sub-navigation inside SettingsPage.
+ * SettingsNav: Internal vertical sub-navigation inside SettingsPage.
  */
 export default function SettingsNav({ activeTab, onChange, canEditDatabase = false }) {
   const visibleTabs = SETTINGS_TABS.filter((tab) => !tab.adminOnly || canEditDatabase);

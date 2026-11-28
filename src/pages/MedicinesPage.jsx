@@ -119,7 +119,7 @@ export default function MedicinesPage() {
           <>
             <Lock className="h-4 w-4 shrink-0 text-amber-600" />
             <span>
-              <strong>Mode lihat saja (Read-only).</strong> Sebagai {roleLabel}, tombol +, -, dan Update dinonaktifkan — hanya Admin UKS dan Dokter yang dapat mengubah stok.
+              <strong>Mode lihat saja (Read-only).</strong> Sebagai {roleLabel}, tombol +, -, dan Update dinonaktifkan: hanya Admin UKS dan Dokter yang dapat mengubah stok.
             </span>
           </>
         )}

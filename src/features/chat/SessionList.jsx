@@ -2,7 +2,7 @@ import { Plus, MessageCircle, HelpCircle, Trash2, CheckSquare, Square } from 'lu
 import { getInitials } from '@/utils/formatters';
 
 /**
- * SessionList — Left pane of Consultations split-screen.
+ * SessionList: Left pane of Consultations split-screen.
  * Segmented tabs: Live Chat | Open Question + "+ Open Question" button + Single/Bulk Delete History action.
  */
 export default function SessionList({
@@ -164,7 +164,7 @@ export default function SessionList({
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center justify-between gap-2">
                     <p className="truncate text-xs font-semibold text-neutral-900">
-                      {student?.full_name || 'Santri'}
+                      {student?.full_name || 'Siswa'}
                     </p>
                     <span className="shrink-0 text-[10px] tabular-nums text-neutral-400">
                       {timeStr}

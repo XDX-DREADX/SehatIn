@@ -2,7 +2,7 @@ import { getInitials, formatShortDate } from '@/utils/formatters';
 import { VISIT_STATUS_LABELS } from '@/utils/constants';
 
 /**
- * PatientVitalsPanel — Right pane of Consultations split-screen.
+ * PatientVitalsPanel: Right pane of Consultations split-screen.
  * Displays Student info, Tanda Vital Terakhir, Riwayat, and End Summary card.
  */
 export default function PatientVitalsPanel({
@@ -15,7 +15,7 @@ export default function PatientVitalsPanel({
     return (
       <div className="hidden border-l border-border p-5 lg:block">
         <p className="text-xs text-neutral-400">
-          Informasi tanda vital santri akan muncul di sini.
+          Informasi tanda vital siswa akan muncul di sini.
         </p>
       </div>
     );
@@ -34,11 +34,11 @@ export default function PatientVitalsPanel({
             {getInitials(student?.full_name)}
           </div>
           <h3 className="mt-2.5 text-sm font-semibold text-neutral-900">
-            {student?.full_name || 'Santri'}
+            {student?.full_name || 'Siswa'}
           </h3>
           <p className="mt-0.5 text-[11px] text-neutral-500">
-            NIS {student?.nis || '—'} · {student?.class_name || '—'} ·{' '}
-            {student?.dorm_room || '—'}
+            NIS {student?.nis || ''} · {student?.class_name || ''} ·{' '}
+            {student?.dorm_room || ''}
           </p>
         </div>
 
@@ -51,13 +51,13 @@ export default function PatientVitalsPanel({
             <div className="rounded-xl border border-border bg-canvas/50 p-3">
               <p className="text-[11px] text-neutral-400">Suhu</p>
               <p className="mt-0.5 font-serif text-lg font-semibold tabular-nums text-neutral-900">
-                {visit?.vital_temp ? `${visit.vital_temp}°` : '—'}
+                {visit?.vital_temp ? `${visit.vital_temp}°` : ''}
               </p>
             </div>
             <div className="rounded-xl border border-border bg-canvas/50 p-3">
               <p className="text-[11px] text-neutral-400">Tensi</p>
               <p className="mt-0.5 font-serif text-lg font-semibold tabular-nums text-neutral-900">
-                {visit?.vital_bp || '—'}
+                {visit?.vital_bp || ''}
               </p>
             </div>
           </div>
@@ -80,8 +80,8 @@ export default function PatientVitalsPanel({
                     {h.symptoms}
                   </p>
                   <p className="text-[11px] text-neutral-400">
-                    {VISIT_STATUS_LABELS[h.status] || h.status} —{' '}
-                    {h.check_in_time ? formatShortDate(h.check_in_time) : '—'}
+                    {VISIT_STATUS_LABELS[h.status] || h.status}{' '}
+                    {h.check_in_time ? formatShortDate(h.check_in_time) : ''}
                   </p>
                 </div>
               ))}
@@ -117,11 +117,11 @@ export default function PatientVitalsPanel({
           <div className="mt-2 space-y-1.5 text-[11px] text-neutral-600">
             <p>
               <strong className="text-neutral-800">Obat:</strong>{' '}
-              {consultation.summary_meds || '—'}
+              {consultation.summary_meds || ''}
             </p>
             <p>
               <strong className="text-neutral-800">Perlakuan:</strong>{' '}
-              {consultation.summary_treatment || '—'}
+              {consultation.summary_treatment || ''}
             </p>
           </div>
         )}

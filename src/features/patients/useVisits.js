@@ -4,7 +4,7 @@ import { supabase } from '@/lib/supabase/client';
 /**
  * Hook to fetch and manage visits (Data Pasien) with real-time Supabase sync.
  *
- * Actual schema — visits:
+ * Actual schema: visits:
  *   id, student_id (FK→students), admin_uks_id (FK→profiles),
  *   symptoms, vital_temp, vital_bp,
  *   status (visit_status enum: observasi|ditangani|konsultasi|izin_pulang|rujuk|sembuh),
