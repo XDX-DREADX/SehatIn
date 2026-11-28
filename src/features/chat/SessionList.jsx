@@ -1,9 +1,9 @@
-import { Plus, MessageCircle, HelpCircle, Trash2 } from 'lucide-react';
+import { Plus, MessageCircle, HelpCircle, Trash2, CheckSquare, Square } from 'lucide-react';
 import { getInitials } from '@/utils/formatters';
 
 /**
  * SessionList — Left pane of Consultations split-screen.
- * Segmented tabs: Live Chat | Open Question + "+ Open Question" button + Delete History action.
+ * Segmented tabs: Live Chat | Open Question + "+ Open Question" button + Single/Bulk Delete History action.
  */
 export default function SessionList({
   sessions = [],
@@ -14,9 +14,14 @@ export default function SessionList({
   canOpenQuestion,
   onOpenNewQuestion,
   canDelete = false,
+  checkedIds = [],
+  onToggleCheck,
+  onToggleSelectAll,
+  onRequestDeleteSelected,
   onRequestDelete,
   loading = false,
 }) {
+  const allChecked = sessions.length > 0 && checkedIds.length === sessions.length;
   return (
     <div className="flex h-full flex-col border-b border-border lg:border-r lg:border-b-0">
       {/* Header */}
@@ -62,6 +67,39 @@ export default function SessionList({
         </button>
       </div>
 
+      {/* Bulk Select & Delete Bar */}
+      {canDelete && sessions.length > 0 && (
+        <div className="flex items-center justify-between gap-2 border-b border-border bg-surface px-3.5 py-2">
+          <button
+            type="button"
+            onClick={onToggleSelectAll}
+            className="inline-flex items-center gap-1.5 text-[11px] font-medium text-neutral-600 transition-colors hover:text-sage-700"
+          >
+            {allChecked ? (
+              <CheckSquare className="h-3.5 w-3.5 text-sage-600" />
+            ) : (
+              <Square className="h-3.5 w-3.5 text-neutral-400" />
+            )}
+            <span>{allChecked ? 'Batal Pilih' : 'Pilih Semua'}</span>
+            {checkedIds.length > 0 && (
+              <span className="rounded-full bg-sage-100 px-1.5 py-0.5 text-[10px] font-semibold tabular-nums text-sage-800">
+                {checkedIds.length}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            disabled={checkedIds.length === 0}
+            onClick={onRequestDeleteSelected}
+            className="inline-flex items-center gap-1 rounded-lg border border-red-200 bg-red-50 px-2 py-1 text-[11px] font-semibold text-red-600 transition-colors hover:bg-red-100/70 disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Trash2 className="h-3 w-3" />
+            Hapus Terpilih ({checkedIds.length})
+          </button>
+        </div>
+      )}
+
       {/* Session Cards */}
       <div className="flex-1 divide-y divide-border/60 overflow-y-auto">
         {loading ? (
@@ -78,6 +116,7 @@ export default function SessionList({
           sessions.map((s) => {
             const student = s.visit?.students;
             const isSelected = s.id === selectedId;
+            const isChecked = checkedIds.includes(s.id);
             const isActive = s.status === 'active';
             const timeStr = s.started_at
               ? new Date(s.started_at).toLocaleTimeString('id-ID', {
@@ -98,9 +137,27 @@ export default function SessionList({
                     onSelect(s);
                   }
                 }}
-                className={`group flex w-full cursor-pointer items-start gap-3 p-3.5 text-left transition-colors ${isSelected ? 'bg-sage-50/80' : 'hover:bg-canvas/60'
+                className={`group flex w-full cursor-pointer items-start gap-2.5 p-3.5 text-left transition-colors ${isSelected ? 'bg-sage-50/80' : 'hover:bg-canvas/60'
                   }`}
               >
+                {canDelete && (
+                  <button
+                    type="button"
+                    aria-label={`Pilih ${student?.full_name || 'sesi'}`}
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      onToggleCheck?.(s.id);
+                    }}
+                    className="mt-2 shrink-0 text-neutral-400 transition-colors hover:text-sage-600"
+                  >
+                    {isChecked ? (
+                      <CheckSquare className="h-4 w-4 text-sage-600" />
+                    ) : (
+                      <Square className="h-4 w-4" />
+                    )}
+                  </button>
+                )}
+
                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-sage-100 text-xs font-semibold text-sage-700">
                   {getInitials(student?.full_name)}
                 </div>

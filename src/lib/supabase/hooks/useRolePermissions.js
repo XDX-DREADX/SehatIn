@@ -19,7 +19,7 @@ export function useRolePermissions() {
       role,
 
       // Dashboard
-      canViewDashboard: !!role,
+      canViewDashboard: is('admin_uks') || is('dokter') || is('kesiswaan'),
 
       // Visits / Patients
       canAddVisit: is('admin_uks') || is('dokter'),
@@ -44,16 +44,19 @@ export function useRolePermissions() {
       canDeletePermit: is('admin_uks') || is('dokter') || is('kesiswaan'),
       canApprovePermitStep: (step) => {
         if (step === 'dokter') return is('dokter');
+        if (step === 'wali_kelas') return is('wali_kelas');
         if (step === 'kesiswaan') return is('kesiswaan');
-        // wali_kelas and tata_usaha use direct access tokens
+        if (step === 'tata_usaha') return is('tu');
         return false;
       },
       canViewPermits: !!role,
-      canPrintPermit: false, // TU only via direct access
+      canPrintPermit: is('tu'),
+      canConfirmPrinted: is('tu'),
 
       // Settings
       canViewSettings: !!role,
       canEditSystemSettings: is('admin_uks'),
+      canManageSignature: is('dokter') || is('wali_kelas') || is('kesiswaan'),
     };
   }, [role]);
 }

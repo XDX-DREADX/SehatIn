@@ -18,6 +18,7 @@ export default function PermitDirectAccessPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [printOpen, setPrintOpen] = useState(false);
+  const [printedIds, setPrintedIds] = useState([]);
 
   const loadPermit = useCallback(async () => {
     if (!token) return;
@@ -28,15 +29,15 @@ export default function PermitDirectAccessPage() {
         .from('return_permits')
         .select(`
           *,
-          doctor:doctor_id(full_name),
-          wali_approver:approved_by_wali(full_name),
-          kesiswaan_approver:approved_by_kesiswaan(full_name),
+          doctor:doctor_id(full_name, signature_url),
+          wali_approver:approved_by_wali(full_name, signature_url),
+          kesiswaan_approver:approved_by_kesiswaan(full_name, signature_url),
           tu_printer:printed_by_tu(full_name),
           visit:visit_id(
             id, symptoms, status, check_in_time,
             students(
               nis, full_name, class_name, dorm_room, parent_contact, wali_kelas_id,
-              wali_kelas:wali_kelas_id(full_name)
+              wali_kelas:wali_kelas_id(full_name, signature_url)
             )
           )
         `)
@@ -108,6 +109,7 @@ export default function PermitDirectAccessPage() {
               <PermitActionPanel
                 permit={permit}
                 directActor={directActor}
+                hasPrinted={printedIds.includes(permit?.id)}
                 onUpdated={loadPermit}
                 onOpenPrint={() => setPrintOpen(true)}
               />
@@ -116,9 +118,17 @@ export default function PermitDirectAccessPage() {
         )}
       </div>
 
-      {printOpen && (
-        <PermitPrintView permit={permit} onClose={() => setPrintOpen(false)} />
-      )}
+      <PermitPrintView
+        permit={printOpen ? permit : null}
+        onClose={() => setPrintOpen(false)}
+        onPrinted={() => {
+          if (permit?.id) {
+            setPrintedIds((prev) =>
+              prev.includes(permit.id) ? prev : [...prev, permit.id]
+            );
+          }
+        }}
+      />
     </div>
   );
 }

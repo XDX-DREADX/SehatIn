@@ -3,7 +3,12 @@ export const ROLES = {
   ADMIN_UKS: 'admin_uks',
   DOCTOR: 'dokter',
   KESISWAAN: 'kesiswaan',
+  WALI_KELAS: 'wali_kelas',
+  TU: 'tu',
 };
+
+export const getHomePath = (role) =>
+  role === ROLES.WALI_KELAS || role === ROLES.TU ? '/perizinan' : '/dashboard';
 
 export const ROLE_LABELS = {
   admin_uks: 'Admin UKS',
@@ -105,10 +110,40 @@ export const CHART_PERIODS = ['Weekly', 'Monthly', 'Yearly'];
 
 // ─── Navigation menu items ───
 export const NAV_ITEMS = [
-  { label: 'Dashboard', path: '/dashboard', icon: 'LayoutDashboard' },
-  { label: 'Data Pasien', path: '/data-pasien', icon: 'Users' },
-  { label: 'Data Obat', path: '/data-obat', icon: 'Pill' },
-  { label: 'Konsultasi', path: '/konsultasi', icon: 'MessageCircle' },
-  { label: 'Perizinan', path: '/perizinan', icon: 'ClipboardCheck' },
-  { label: 'Settings', path: '/settings', icon: 'Settings' },
+  {
+    label: 'Dashboard',
+    path: '/dashboard',
+    icon: 'LayoutDashboard',
+    roles: ['admin_uks', 'dokter', 'kesiswaan'],
+  },
+  {
+    label: 'Data Pasien',
+    path: '/data-pasien',
+    icon: 'Users',
+    roles: ['admin_uks', 'dokter', 'kesiswaan'],
+  },
+  {
+    label: 'Data Obat',
+    path: '/data-obat',
+    icon: 'Pill',
+    roles: ['admin_uks', 'dokter', 'kesiswaan'],
+  },
+  {
+    label: 'Konsultasi',
+    path: '/konsultasi',
+    icon: 'MessageCircle',
+    roles: ['admin_uks', 'dokter', 'kesiswaan'],
+  },
+  {
+    label: 'Perizinan',
+    path: '/perizinan',
+    icon: 'ClipboardCheck',
+    roles: ['admin_uks', 'dokter', 'kesiswaan', 'wali_kelas', 'tu'],
+  },
+  {
+    label: 'Settings',
+    path: '/settings',
+    icon: 'Settings',
+    roles: ['admin_uks', 'dokter', 'kesiswaan', 'wali_kelas', 'tu'],
+  },
 ];

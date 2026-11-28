@@ -112,17 +112,50 @@ function DigitalSealStamp() {
   );
 }
 
+function SignatureSlot({ title, name, signatureUrl, signed }) {
+  return (
+    <div className="flex flex-col items-center justify-end">
+      <p className="text-neutral-500">{title}</p>
+      <div className="mt-2 flex h-16 items-center justify-center">
+        {signed && signatureUrl ? (
+          <img
+            src={signatureUrl}
+            alt={`Tanda tangan ${title}`}
+            crossOrigin="anonymous"
+            className="mx-auto h-14 max-w-[140px] object-contain"
+          />
+        ) : signed ? (
+          <p
+            className="text-lg font-bold italic text-sage-800"
+            style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
+          >
+            {(name || title).split(' ').slice(0, 2).join(' ')}
+          </p>
+        ) : (
+          <p className="text-[11px] italic text-neutral-400">Belum ditandatangani</p>
+        )}
+      </div>
+      <p className="mt-1 font-semibold underline">{name || (signed ? title : '—')}</p>
+      {signed && (
+        <p className="mt-0.5 text-[10px] text-sage-700">Ditandatangani secara digital</p>
+      )}
+    </div>
+  );
+}
+
 /**
  * PermitPrintView — Official printable return permit letter for Tata Usaha
- * with Digital Artificial Sign (QR Code, vector seal, and script signature).
+ * with Digital Artificial Sign (QR Code, vector seal, and dynamic signatures for
+ * Dokter UKS, Wali Kelas, and Kesiswaan).
  * Always rendered in light paper styling via `.force-light`.
  */
-export default function PermitPrintView({ permit, onClose }) {
+export default function PermitPrintView({ permit, onClose, onPrinted }) {
   const lastPermitRef = useRef(permit);
   if (permit) lastPermitRef.current = permit;
   const activePermit = permit || lastPermitRef.current;
 
   const student = activePermit?.visit?.students;
+  const waliProfile = activePermit?.wali_approver || student?.wali_kelas;
   const shortCode = activePermit ? `IZN-${activePermit.id.slice(0, 6).toUpperCase()}` : '';
   const digitalHash = activePermit
     ? `SIG-${activePermit.id.replace(/-/g, '').slice(0, 12).toUpperCase()}`
@@ -153,7 +186,10 @@ export default function PermitPrintView({ permit, onClose }) {
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                onClick={() => window.print()}
+                onClick={() => {
+                  window.print();
+                  onPrinted?.();
+                }}
                 className="inline-flex items-center gap-1.5 rounded-xl bg-sage-500 px-4 py-2 text-xs font-semibold text-white hover:bg-sage-600"
               >
                 <Printer className="h-3.5 w-3.5" />
@@ -183,7 +219,7 @@ export default function PermitPrintView({ permit, onClose }) {
             <div className="mt-6 space-y-4 text-sm leading-relaxed">
               <p>
                 Berdasarkan pemeriksaan medis dan persetujuan berjenjang (Dokter UKS, Wali Kelas,
-                Kesiswaan, dan Tata Usaha), dengan ini diberikan izin pulang kepada santri:
+                dan Kesiswaan), dengan ini diberikan izin pulang kepada santri:
               </p>
 
               <table className="w-full text-xs">
@@ -225,44 +261,26 @@ export default function PermitPrintView({ permit, onClose }) {
               </table>
             </div>
 
-            {/* 3 Approver Signatures with Digital Artificial Script */}
+            {/* 3 Approver Signatures (Dokter UKS, Wali Kelas, Kesiswaan) */}
             <div className="mt-8 grid grid-cols-3 gap-4 text-center text-xs">
-              <div>
-                <p className="text-neutral-500">Dokter UKS</p>
-                <p
-                  className="mt-4 text-lg font-bold italic text-sage-800"
-                  style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
-                >
-                  {(activePermit.doctor?.full_name || 'Dokter UKS').split(' ').slice(0, 2).join(' ')}
-                </p>
-                <p className="mt-1 font-semibold underline">
-                  {activePermit.doctor?.full_name || 'Dokter Mitra'}
-                </p>
-              </div>
-              <div>
-                <p className="text-neutral-500">Kesiswaan</p>
-                <p
-                  className="mt-4 text-lg font-bold italic text-sage-800"
-                  style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
-                >
-                  {(activePermit.kesiswaan_approver?.full_name || 'Kesiswaan').split(' ')[0]}
-                </p>
-                <p className="mt-1 font-semibold underline">
-                  {activePermit.kesiswaan_approver?.full_name || 'Disetujui'}
-                </p>
-              </div>
-              <div>
-                <p className="text-neutral-500">Tata Usaha</p>
-                <p
-                  className="mt-4 text-lg font-bold italic text-sage-800"
-                  style={{ fontFamily: "'Brush Script MT', 'Segoe Script', cursive" }}
-                >
-                  {(activePermit.tu_printer?.full_name || 'Tata Usaha').split(' ')[0]}
-                </p>
-                <p className="mt-1 font-semibold underline">
-                  {activePermit.tu_printer?.full_name || 'Petugas TU'}
-                </p>
-              </div>
+              <SignatureSlot
+                title="Dokter UKS"
+                name={activePermit.doctor?.full_name || 'Dokter Mitra'}
+                signatureUrl={activePermit.doctor?.signature_url}
+                signed={true}
+              />
+              <SignatureSlot
+                title="Wali Kelas"
+                name={waliProfile?.full_name || 'Wali Kelas'}
+                signatureUrl={waliProfile?.signature_url}
+                signed={Boolean(activePermit.approved_by_wali)}
+              />
+              <SignatureSlot
+                title="Kesiswaan"
+                name={activePermit.kesiswaan_approver?.full_name || 'Kesiswaan'}
+                signatureUrl={activePermit.kesiswaan_approver?.signature_url}
+                signed={Boolean(activePermit.approved_by_kesiswaan)}
+              />
             </div>
 
             {/* Digital Artificial Sign Verification Block */}
@@ -285,6 +303,14 @@ export default function PermitPrintView({ permit, onClose }) {
 
               <DigitalSealStamp />
             </div>
+
+            {(activePermit.tu_printer?.full_name ||
+              activePermit.status === 'pending_tu' ||
+              activePermit.status === 'approved') && (
+              <p className="mt-3 text-right text-[10px] text-neutral-500">
+                Dicetak oleh Tata Usaha: {activePermit.tu_printer?.full_name || 'Petugas TU'} — tanpa tanda tangan
+              </p>
+            )}
           </div>
         </>
       )}

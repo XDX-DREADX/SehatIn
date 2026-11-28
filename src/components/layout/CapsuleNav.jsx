@@ -3,7 +3,7 @@ import { NavLink, useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useAuth } from '@/lib/supabase/hooks/useAuth';
 import { useTheme } from '@/context/ThemeContext';
-import { NAV_ITEMS, ROLE_LABELS } from '@/utils/constants';
+import { NAV_ITEMS, ROLE_LABELS, getHomePath } from '@/utils/constants';
 import { getInitials } from '@/utils/formatters';
 import {
   LayoutDashboard,
@@ -54,7 +54,7 @@ export default function CapsuleNav() {
     <nav className="fixed top-4 left-1/2 z-50 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-border bg-surface/80 px-1.5 py-1 shadow-lg shadow-black/5 backdrop-blur-md print:hidden">
       {/* Compact Brand */}
       <NavLink
-        to="/dashboard"
+        to={getHomePath(profile?.role)}
         className="flex shrink-0 items-center gap-1.5 rounded-full py-1 pl-1.5 pr-2"
       >
         <div className="flex h-7 w-7 items-center justify-center rounded-full bg-sage-500">
@@ -65,9 +65,11 @@ export default function CapsuleNav() {
         </span>
       </NavLink>
 
-      {/* 6 Menu Items with Magic Motion Pill */}
+      {/* Menu Items with Magic Motion Pill */}
       <div className="flex items-center gap-0.5 overflow-x-auto">
-        {NAV_ITEMS.map((item) => {
+        {NAV_ITEMS.filter(
+          (item) => !profile?.role || item.roles.includes(profile.role)
+        ).map((item) => {
           const Icon = ICON_MAP[item.icon];
           return (
             <NavLink

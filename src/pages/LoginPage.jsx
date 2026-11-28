@@ -9,11 +9,11 @@ import DoctorGrid from '@/components/auth/DoctorGrid';
 import PasswordVerification from '@/components/auth/PasswordVerification';
 import { signIn, signOut, fetchUserProfile } from '@/lib/supabase/auth';
 import { useAuth } from '@/lib/supabase/hooks/useAuth';
-import { ROLES, ROLE_LABELS } from '@/utils/constants';
+import { ROLES, ROLE_LABELS, getHomePath } from '@/utils/constants';
 
 /**
  * LoginPage — Multi-Step Interactive Authentication
- * State 1: Pilih Peran (Kesiswaan, Dokter, Admin UKS)
+ * State 1: Pilih Peran (Kesiswaan, Dokter, Admin UKS, Wali Kelas, Tata Usaha)
  * State 2B: Pilih 1 dari 6 Kartu Dokter (khusus peran Dokter)
  * State 3: Verifikasi Kata Sandi (dengan Show Password & validasi role)
  */
@@ -31,7 +31,7 @@ export default function LoginPage() {
   // Redirect if already authenticated with a loaded profile
   useEffect(() => {
     if (!authLoading && user && profile) {
-      navigate('/dashboard', { replace: true });
+      navigate(getHomePath(profile.role), { replace: true });
     }
   }, [authLoading, user, profile, navigate]);
 
@@ -96,7 +96,7 @@ export default function LoginPage() {
         );
       }
 
-      navigate('/dashboard', { replace: true });
+      navigate(getHomePath(userProfile.role), { replace: true });
     } catch (err) {
       setError(
         err.message === 'Invalid login credentials'

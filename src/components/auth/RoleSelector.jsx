@@ -1,4 +1,12 @@
-import { GraduationCap, Stethoscope, ShieldPlus, ArrowRight, Lock } from 'lucide-react';
+import {
+  GraduationCap,
+  Stethoscope,
+  ShieldPlus,
+  UserCheck,
+  FileText,
+  ArrowRight,
+  Lock,
+} from 'lucide-react';
 import { ROLES } from '@/utils/constants';
 
 const ROLE_CARDS = [
@@ -23,11 +31,25 @@ const ROLE_CARDS = [
     icon: ShieldPlus,
     featured: false,
   },
+  {
+    role: ROLES.WALI_KELAS,
+    title: 'Wali Kelas',
+    description: 'Setujui izin pulang santri kelas Anda',
+    icon: UserCheck,
+    featured: false,
+  },
+  {
+    role: ROLES.TU,
+    title: 'Tata Usaha',
+    description: 'Cetak surat izin & konfirmasi kepulangan',
+    icon: FileText,
+    featured: false,
+  },
 ];
 
 /**
  * RoleSelector — Login State 1.
- * Displays 3 role cards (Kesiswaan, Dokter, Admin UKS).
+ * Displays 5 role cards (Kesiswaan, Dokter, Admin UKS, Wali Kelas, Tata Usaha).
  */
 export default function RoleSelector({ onSelectRole }) {
   return (
@@ -42,7 +64,7 @@ export default function RoleSelector({ onSelectRole }) {
         Pilih peran Anda. Menu dan wewenang akan menyesuaikan peran yang dipilih.
       </p>
 
-      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {ROLE_CARDS.map((card) => {
           const Icon = card.icon;
           return (
@@ -82,7 +104,7 @@ export default function RoleSelector({ onSelectRole }) {
       <div className="mt-6 flex items-center gap-2 border-t border-border pt-4 text-xs text-neutral-400">
         <Lock className="h-3.5 w-3.5 shrink-0" />
         <span>
-          Wali Kelas &amp; Tata Usaha menerima tautan akses langsung untuk proses perizinan.
+          Wali Kelas &amp; Tata Usaha hanya memiliki akses ke modul Perizinan.
         </span>
       </div>
     </div>

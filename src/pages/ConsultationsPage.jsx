@@ -26,19 +26,22 @@ export default function ConsultationsPage() {
   const { visits } = useVisits();
 
   const [selectedId, setSelectedId] = useState(null);
+  const [checkedIds, setCheckedIds] = useState([]);
   const [openQuestionOpen, setOpenQuestionOpen] = useState(false);
   const [endSummaryOpen, setEndSummaryOpen] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [bulkDeleteOpen, setBulkDeleteOpen] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState('');
 
-  // Auto-select first session when tab or list changes
+  // Auto-select first session when tab or list changes & prune stale checked IDs
   useEffect(() => {
     if (consultations.length > 0 && !consultations.some((c) => c.id === selectedId)) {
       setSelectedId(consultations[0].id);
     } else if (consultations.length === 0) {
       setSelectedId(null);
     }
+    setCheckedIds((prev) => prev.filter((id) => consultations.some((c) => c.id === id)));
   }, [consultations, selectedId]);
 
   // Realtime sync on consultations table (e.g. session closed by doctor)
@@ -72,8 +75,28 @@ export default function ConsultationsPage() {
     );
   }, [visits, activeConsultation]);
 
+  const handleToggleCheck = (id) => {
+    setCheckedIds((prev) =>
+      prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]
+    );
+  };
+
+  const handleToggleSelectAll = () => {
+    if (checkedIds.length === consultations.length) {
+      setCheckedIds([]);
+    } else {
+      setCheckedIds(consultations.map((c) => c.id));
+    }
+  };
+
   const handleConfirmDelete = async () => {
-    if (!deleteTarget) return;
+    const targetIds = bulkDeleteOpen
+      ? checkedIds
+      : deleteTarget
+        ? [deleteTarget.id]
+        : [];
+    if (targetIds.length === 0) return;
+
     setDeleting(true);
     setDeleteError('');
     try {
@@ -81,19 +104,21 @@ export default function ConsultationsPage() {
       const { error: msgErr } = await supabase
         .from('chat_messages')
         .delete()
-        .eq('consultation_id', deleteTarget.id);
+        .in('consultation_id', targetIds);
       if (msgErr) throw msgErr;
 
       const { error: consErr } = await supabase
         .from('consultations')
         .delete()
-        .eq('id', deleteTarget.id);
+        .in('id', targetIds);
       if (consErr) throw consErr;
 
-      if (selectedId === deleteTarget.id) {
+      if (selectedId && targetIds.includes(selectedId)) {
         setSelectedId(null);
       }
+      setCheckedIds((prev) => prev.filter((id) => !targetIds.includes(id)));
       setDeleteTarget(null);
+      setBulkDeleteOpen(false);
       await refetch();
     } catch (err) {
       setDeleteError(err.message || 'Gagal menghapus riwayat konsultasi.');
@@ -126,12 +151,20 @@ export default function ConsultationsPage() {
             onTabChange={(tab) => {
               setActiveTab(tab);
               setSelectedId(null);
+              setCheckedIds([]);
             }}
             selectedId={selectedId}
             onSelect={(s) => setSelectedId(s.id)}
             canOpenQuestion={perms.canOpenQuestion || perms.role === 'dokter'}
             onOpenNewQuestion={() => setOpenQuestionOpen(true)}
             canDelete={perms.canDeleteConsultation}
+            checkedIds={checkedIds}
+            onToggleCheck={handleToggleCheck}
+            onToggleSelectAll={handleToggleSelectAll}
+            onRequestDeleteSelected={() => {
+              setDeleteError('');
+              setBulkDeleteOpen(true);
+            }}
             onRequestDelete={(s) => {
               setDeleteError('');
               setDeleteTarget(s);
@@ -175,10 +208,15 @@ export default function ConsultationsPage() {
         onClosed={refetch}
       />
 
-      {/* Delete Consultation Confirmation Modal */}
+      {/* Delete Consultation Confirmation Modal (Single & Bulk) */}
       <AnimatedModal
-        open={Boolean(deleteTarget)}
-        onClose={() => !deleting && setDeleteTarget(null)}
+        open={Boolean(deleteTarget) || bulkDeleteOpen}
+        onClose={() => {
+          if (!deleting) {
+            setDeleteTarget(null);
+            setBulkDeleteOpen(false);
+          }
+        }}
         className="w-full max-w-md rounded-2xl border border-border bg-surface p-6 shadow-xl"
       >
         <div className="flex items-start gap-3">
@@ -190,11 +228,21 @@ export default function ConsultationsPage() {
               Hapus Riwayat Konsultasi?
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-neutral-500">
-              Seluruh riwayat pesan konsultasi milik{' '}
-              <strong className="text-neutral-800">
-                {deleteTarget?.visit?.students?.full_name || 'santri ini'}
-              </strong>{' '}
-              akan dihapus permanen dari sistem.
+              {bulkDeleteOpen ? (
+                <>
+                  Anda akan menghapus{' '}
+                  <strong className="text-neutral-800">{checkedIds.length}</strong> sesi
+                  konsultasi beserta seluruh riwayat pesannya secara permanen dari sistem.
+                </>
+              ) : (
+                <>
+                  Seluruh riwayat pesan konsultasi milik{' '}
+                  <strong className="text-neutral-800">
+                    {deleteTarget?.visit?.students?.full_name || 'santri ini'}
+                  </strong>{' '}
+                  akan dihapus permanen dari sistem.
+                </>
+              )}
             </p>
           </div>
         </div>
@@ -209,7 +257,10 @@ export default function ConsultationsPage() {
           <button
             type="button"
             disabled={deleting}
-            onClick={() => setDeleteTarget(null)}
+            onClick={() => {
+              setDeleteTarget(null);
+              setBulkDeleteOpen(false);
+            }}
             className="rounded-xl border border-border px-4 py-2 text-xs font-medium text-neutral-600 hover:bg-canvas"
           >
             Batal
@@ -221,7 +272,7 @@ export default function ConsultationsPage() {
             className="inline-flex items-center gap-1.5 rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:opacity-60"
           >
             {deleting && <Loader2 className="h-3.5 w-3.5 animate-spin" />}
-            Ya, Hapus Riwayat
+            {bulkDeleteOpen ? `Ya, Hapus (${checkedIds.length})` : 'Ya, Hapus Riwayat'}
           </button>
         </div>
       </AnimatedModal>

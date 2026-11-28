@@ -8,6 +8,7 @@ import NotificationPrefs from '@/features/settings/NotificationPrefs';
 import ThemeSettings from '@/features/settings/ThemeSettings';
 import SystemConfig from '@/features/settings/SystemConfig';
 import AccessMatrix from '@/features/settings/AccessMatrix';
+import SignatureManager from '@/features/settings/SignatureManager';
 
 export default function SettingsPage() {
   const perms = useRolePermissions();
@@ -35,7 +36,12 @@ export default function SettingsPage() {
         </div>
 
         <div className="lg:col-span-9">
-          {activeTab === 'profil' && <ProfileForm />}
+          {activeTab === 'profil' && (
+            <>
+              <ProfileForm />
+              {perms.canManageSignature && <SignatureManager />}
+            </>
+          )}
           {activeTab === 'keamanan' && <SecurityForm />}
           {activeTab === 'notifikasi' && <NotificationPrefs />}
           {activeTab === 'tampilan' && <ThemeSettings />}

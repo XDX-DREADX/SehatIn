@@ -37,7 +37,7 @@ export default function App() {
       <Route
         path="/dashboard"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['admin_uks', 'dokter', 'kesiswaan']}>
             <AppLayout><DashboardPage /></AppLayout>
           </ProtectedRoute>
         }
@@ -45,7 +45,7 @@ export default function App() {
       <Route
         path="/data-pasien"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['admin_uks', 'dokter', 'kesiswaan']}>
             <AppLayout><PatientsPage /></AppLayout>
           </ProtectedRoute>
         }
@@ -53,7 +53,7 @@ export default function App() {
       <Route
         path="/data-obat"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['admin_uks', 'dokter', 'kesiswaan']}>
             <AppLayout><MedicinesPage /></AppLayout>
           </ProtectedRoute>
         }
@@ -61,7 +61,7 @@ export default function App() {
       <Route
         path="/konsultasi"
         element={
-          <ProtectedRoute>
+          <ProtectedRoute allowedRoles={['admin_uks', 'dokter', 'kesiswaan']}>
             <AppLayout><ConsultationsPage /></AppLayout>
           </ProtectedRoute>
         }

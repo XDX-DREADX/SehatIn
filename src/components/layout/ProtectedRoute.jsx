@@ -1,5 +1,6 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/supabase/hooks/useAuth';
+import { getHomePath } from '@/utils/constants';
 
 /**
  * Route guard: redirects to /login if not authenticated.
@@ -30,7 +31,7 @@ export default function ProtectedRoute({ children, allowedRoles }) {
   }
 
   if (allowedRoles && profile && !allowedRoles.includes(profile.role)) {
-    return <Navigate to="/dashboard" replace />;
+    return <Navigate to={getHomePath(profile.role)} replace />;
   }
 
   return children;

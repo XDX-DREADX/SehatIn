@@ -12,6 +12,7 @@ import { PERMIT_STATUS_LABELS } from '@/utils/constants';
 export default function PermitActionPanel({
   permit,
   directActor = null, // 'wali_kelas' | 'tu' | null
+  hasPrinted = false,
   onUpdated,
   onOpenPrint,
 }) {
@@ -48,10 +49,6 @@ export default function PermitActionPanel({
 
       if (error) throw error;
       onUpdated?.();
-
-      if (nextStatus === 'approved') {
-        onOpenPrint?.();
-      }
     } catch (err) {
       console.error('[PermitActionPanel] transition error:', err.message);
       alert('Gagal memperbarui status izin: ' + err.message);
@@ -75,7 +72,10 @@ export default function PermitActionPanel({
           <p className="mt-0.5 text-sage-700">
             {canWaliAct && 'Tinjau pengajuan dokter, lalu setujui untuk diteruskan ke Kesiswaan.'}
             {canKesiswaanAct && 'Setujui izin pulang ini agar Tata Usaha dapat mencetak surat resmi.'}
-            {canTuAct && 'Cetak surat izin pulang resmi untuk menyelesaikan proses perizinan.'}
+            {canTuAct &&
+              (hasPrinted
+                ? 'Surat telah dicetak. Tekan konfirmasi untuk menandai siswa siap pulang.'
+                : 'Cetak surat terlebih dahulu, lalu tekan konfirmasi bahwa surat telah dicetak dan siswa siap pulang.')}
           </p>
         </div>
 
@@ -110,19 +110,39 @@ export default function PermitActionPanel({
           )}
 
           {canTuAct && (
-            <button
-              type="button"
-              disabled={processing}
-              onClick={() => handleTransition('approved')}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-sage-500 px-4 py-2 text-xs font-semibold text-white hover:bg-sage-600 disabled:opacity-50"
-            >
-              {processing ? (
-                <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              ) : (
+            <>
+              <button
+                type="button"
+                disabled={processing}
+                onClick={() => onOpenPrint?.()}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface px-3.5 py-2 text-xs font-semibold text-neutral-700 hover:bg-canvas disabled:opacity-50"
+              >
                 <Printer className="h-3.5 w-3.5" />
-              )}
-              Cetak Surat &amp; Selesaikan
-            </button>
+                Pratinjau &amp; Cetak Surat
+              </button>
+              <button
+                type="button"
+                disabled={processing || !hasPrinted}
+                title={!hasPrinted ? 'Cetak surat terlebih dahulu' : undefined}
+                onClick={() => {
+                  if (
+                    window.confirm(
+                      'Konfirmasi bahwa surat izin pulang telah dicetak dan siswa siap pulang?'
+                    )
+                  ) {
+                    handleTransition('approved');
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-xl bg-sage-500 px-4 py-2 text-xs font-semibold text-white hover:bg-sage-600 disabled:cursor-not-allowed disabled:opacity-50"
+              >
+                {processing ? (
+                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                ) : (
+                  <CheckCircle2 className="h-3.5 w-3.5" />
+                )}
+                Konfirmasi: Surat Dicetak &amp; Siswa Siap Pulang
+              </button>
+            </>
           )}
         </div>
       </div>

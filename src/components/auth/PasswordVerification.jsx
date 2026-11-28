@@ -10,11 +10,15 @@ const NIP_TO_EMAIL = {
   'DOK-004': 'dokter4@smancmbbs.sch.id',
   'DOK-005': 'dokter5@smancmbbs.sch.id',
   'DOK-006': 'dokter6@smancmbbs.sch.id',
+  '197905142005': 'wali.kelas@smancmbbs.sch.id',
+  '198811202012': 'tata.usaha@smancmbbs.sch.id',
 };
 
 const ROLE_DEFAULT_EMAIL = {
   admin_uks: 'admin.uks@smancmbbs.sch.id',
   kesiswaan: 'wakasek.kesiswaan@smancmbbs.sch.id',
+  wali_kelas: 'wali.kelas@smancmbbs.sch.id',
+  tu: 'tata.usaha@smancmbbs.sch.id',
 };
 
 /**

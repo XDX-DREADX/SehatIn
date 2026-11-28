@@ -4,6 +4,7 @@ import PageWrapper from '@/components/layout/PageWrapper';
 import AnimatedModal from '@/components/ui/AnimatedModal';
 import { usePermits } from '@/features/permits/usePermits';
 import { useRolePermissions } from '@/lib/supabase/hooks/useRolePermissions';
+import { useAuth } from '@/lib/supabase/hooks/useAuth';
 import { supabase } from '@/lib/supabase/client';
 import PermitQueueList from '@/features/permits/PermitQueueList';
 import PermitDetailCard from '@/features/permits/PermitDetailCard';
@@ -12,8 +13,18 @@ import CreatePermitModal from '@/features/permits/CreatePermitModal';
 import PermitPrintView from '@/features/permits/PermitPrintView';
 
 export default function PermitsPage() {
+  const { profile } = useAuth();
   const perms = useRolePermissions();
-  const { permits, loading, refetch } = usePermits();
+  const { permits: rawPermits, loading, refetch } = usePermits();
+
+  const permits = useMemo(() => {
+    if (perms.role === 'wali_kelas' && profile?.id) {
+      return rawPermits.filter(
+        (p) => p.visit?.students?.wali_kelas_id === profile.id
+      );
+    }
+    return rawPermits;
+  }, [rawPermits, perms.role, profile?.id]);
 
   const [selectedId, setSelectedId] = useState(null);
   const [checkedIds, setCheckedIds] = useState([]);
@@ -22,6 +33,7 @@ export default function PermitsPage() {
   const [deleteError, setDeleteError] = useState('');
   const [createOpen, setCreateOpen] = useState(false);
   const [printOpen, setPrintOpen] = useState(false);
+  const [printedIds, setPrintedIds] = useState([]);
 
   // Auto-select first permit & prune stale checked IDs
   useEffect(() => {
@@ -57,8 +69,14 @@ export default function PermitsPage() {
 
   // Count permits awaiting action by the current user's role
   const pendingActionCount = useMemo(() => {
+    if (perms.role === 'wali_kelas') {
+      return permits.filter((p) => p.status === 'pending_wali').length;
+    }
     if (perms.role === 'kesiswaan') {
       return permits.filter((p) => p.status === 'pending_kesiswaan').length;
+    }
+    if (perms.role === 'tu') {
+      return permits.filter((p) => p.status === 'pending_tu').length;
     }
     return 0;
   }, [permits, perms.role]);
@@ -168,6 +186,7 @@ export default function PermitsPage() {
             actionSlot={
               <PermitActionPanel
                 permit={selectedPermit}
+                hasPrinted={printedIds.includes(selectedPermit?.id)}
                 onUpdated={refetch}
                 onOpenPrint={() => setPrintOpen(true)}
               />
@@ -185,6 +204,13 @@ export default function PermitsPage() {
       <PermitPrintView
         permit={printOpen ? selectedPermit : null}
         onClose={() => setPrintOpen(false)}
+        onPrinted={() => {
+          if (selectedPermit?.id) {
+            setPrintedIds((prev) =>
+              prev.includes(selectedPermit.id) ? prev : [...prev, selectedPermit.id]
+            );
+          }
+        }}
       />
 
       {/* Delete Confirmation Modal */}

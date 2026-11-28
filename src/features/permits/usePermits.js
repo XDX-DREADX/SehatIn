@@ -25,15 +25,15 @@ export function usePermits(filters = {}) {
         .from('return_permits')
         .select(`
           *,
-          doctor:doctor_id(full_name),
-          wali_approver:approved_by_wali(full_name),
-          kesiswaan_approver:approved_by_kesiswaan(full_name),
+          doctor:doctor_id(full_name, signature_url),
+          wali_approver:approved_by_wali(full_name, signature_url),
+          kesiswaan_approver:approved_by_kesiswaan(full_name, signature_url),
           tu_printer:printed_by_tu(full_name),
           visit:visit_id(
             id, symptoms, status, check_in_time,
             students(
               nis, full_name, class_name, dorm_room, parent_contact, wali_kelas_id,
-              wali_kelas:wali_kelas_id(full_name)
+              wali_kelas:wali_kelas_id(full_name, signature_url)
             )
           )
         `)
