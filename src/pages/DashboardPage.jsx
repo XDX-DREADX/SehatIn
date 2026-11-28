@@ -10,7 +10,6 @@ import { useVisits } from '@/features/patients/useVisits';
 import { useMedicines } from '@/features/inventory/useMedicines';
 import { useConsultations } from '@/features/chat/useConsultations';
 import { useDoctorsRealtime } from '@/features/doctors/useDoctorsRealtime';
-import { useSystemSettings } from '@/features/settings/useSystemSettings';
 import { ROLE_LABELS } from '@/utils/constants';
 import { formatDateID, formatTimeWIB } from '@/utils/formatters';
 
@@ -28,7 +27,6 @@ export default function DashboardPage() {
   const { medicines } = useMedicines();
   const { consultations } = useConsultations({ status: 'active' });
   const { doctors, loading: doctorsLoading } = useDoctorsRealtime();
-  const { bedCapacity } = useSystemSettings();
 
   const { todayVisits, yesterdayDelta, inUksCount } = useMemo(() => {
     const now = new Date();
@@ -44,14 +42,14 @@ export default function DashboardPage() {
       (v) => v.check_in_time && new Date(v.check_in_time).toISOString().slice(0, 10) === yesterdayStr
     ).length;
 
-    const activeBeds = visits.filter(
-      (v) => v.status === 'observasi' || v.status === 'ditangani'
+    const activeInUks = visits.filter(
+      (v) => v.status === 'observasi' || v.status === 'ditangani' || v.status === 'konsultasi'
     ).length;
 
     return {
       todayVisits: todayList,
       yesterdayDelta: todayList.length - yesterdayCount,
-      inUksCount: activeBeds,
+      inUksCount: activeInUks,
     };
   }, [visits]);
 
@@ -86,7 +84,6 @@ export default function DashboardPage() {
         todayCount={todayVisits.length}
         yesterdayDelta={yesterdayDelta}
         inUksCount={inUksCount}
-        bedCapacity={bedCapacity}
         activeConsultCount={consultations.length}
         liveChatCount={liveChatCount}
         openQuestionCount={openQuestionCount}
