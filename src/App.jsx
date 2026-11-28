@@ -1,6 +1,7 @@
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import CapsuleNav from '@/components/layout/CapsuleNav';
 import ProtectedRoute from '@/components/layout/ProtectedRoute';
+import HealthDoodleBackground from '@/components/ui/HealthDoodleBackground';
 import LoginPage from '@/pages/LoginPage';
 import DashboardPage from '@/pages/DashboardPage';
 import PatientsPage from '@/pages/PatientsPage';
@@ -28,7 +29,10 @@ export default function App() {
     location.pathname.startsWith('/perizinan/akses/');
 
   return (
-    <Routes>
+    <>
+      <HealthDoodleBackground />
+      <div className="relative z-10 min-h-screen">
+        <Routes>
       {/* Public Routes */}
       <Route path="/login" element={<LoginPage />} />
       <Route path="/perizinan/akses/:token" element={<PermitDirectAccessPage />} />
@@ -87,5 +91,7 @@ export default function App() {
       <Route path="/" element={<Navigate to="/login" replace />} />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
+      </div>
+    </>
   );
 }

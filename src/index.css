@@ -146,3 +146,106 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-sage-400);
 }
+
+/* ── Ambient Health Doodle Animations ── */
+@keyframes doodleFloat {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) rotate(2.5deg);
+  }
+}
+
+@keyframes doodleDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(12px, -10px, 0) rotate(4deg);
+  }
+}
+
+@keyframes doodleDriftReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(8deg);
+  }
+  50% {
+    transform: translate3d(-12px, 12px, 0) rotate(-2deg);
+  }
+}
+
+@keyframes doodleEcgPulse {
+  0% {
+    stroke-dashoffset: 420;
+    opacity: 0.65;
+  }
+  50% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -420;
+    opacity: 0.65;
+  }
+}
+
+.doodle-float {
+  animation: doodleFloat 14s ease-in-out infinite;
+}
+
+.doodle-float-slow {
+  animation: doodleFloat 19s ease-in-out infinite;
+}
+
+.doodle-drift {
+  animation: doodleDrift 18s ease-in-out infinite;
+}
+
+.doodle-drift-reverse {
+  animation: doodleDriftReverse 21s ease-in-out infinite;
+}
+
+.doodle-ecg-path {
+  stroke-dasharray: 420;
+  animation: doodleEcgPulse 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle-float,
+  .doodle-float-slow,
+  .doodle-drift,
+  .doodle-drift-reverse,
+  .doodle-ecg-path {
+    animation: none;
+  }
+}
+
+/* ── Precision A4 Print Layout for PermitPrintView ── */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 12mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #171717 !important;
+    width: 100%;
+    height: auto !important;
+    overflow: visible !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .print-letter-sheet {
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+  }
+}

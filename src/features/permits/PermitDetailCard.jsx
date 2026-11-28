@@ -94,7 +94,7 @@ export default function PermitDetailCard({ permit, actionSlot }) {
           <div>
             <p className="text-neutral-400">Kontak orang tua</p>
             <p className="mt-0.5 font-semibold tabular-nums text-neutral-900">
-              {student?.parent_contact || '—'}
+              {permit.parent_phone || student?.parent_contact || '—'}
             </p>
           </div>
         </div>

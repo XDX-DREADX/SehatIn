@@ -19,9 +19,20 @@ export default function CreatePermitModal({ open, onClose, onCreated }) {
     return_date: new Date().toISOString().slice(0, 10),
     est_back_date: '',
     pickup_person: '',
+    parent_phone: '',
   });
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
+
+  const handleVisitChange = (nextVisitId) => {
+    const selectedVisit = visits.find((v) => v.id === nextVisitId);
+    const existingPhone = selectedVisit?.students?.parent_contact || '';
+    setForm((prev) => ({
+      ...prev,
+      visit_id: nextVisitId,
+      parent_phone: existingPhone,
+    }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -41,6 +52,7 @@ export default function CreatePermitModal({ open, onClose, onCreated }) {
         return_date: form.return_date,
         est_back_date: form.est_back_date || null,
         pickup_person: form.pickup_person.trim(),
+        parent_phone: form.parent_phone.trim(),
         status: 'pending_wali',
       });
       if (insertErr) throw insertErr;
@@ -57,6 +69,7 @@ export default function CreatePermitModal({ open, onClose, onCreated }) {
         return_date: new Date().toISOString().slice(0, 10),
         est_back_date: '',
         pickup_person: '',
+        parent_phone: '',
       });
       onCreated?.();
       onClose();
@@ -106,7 +119,7 @@ export default function CreatePermitModal({ open, onClose, onCreated }) {
           <select
             required
             value={form.visit_id}
-            onChange={(e) => setForm({ ...form, visit_id: e.target.value })}
+            onChange={(e) => handleVisitChange(e.target.value)}
             className="w-full rounded-xl border border-border bg-surface px-3.5 py-2.5 text-sm text-neutral-900 focus:border-sage-500 focus:outline-none"
           >
             <option value="">-- Pilih pasien kunjungan --</option>
@@ -159,18 +172,34 @@ export default function CreatePermitModal({ open, onClose, onCreated }) {
           </div>
         </div>
 
-        <div>
-          <label className="mb-1.5 block text-xs font-medium text-neutral-700">
-            Nama Penjemput (Orang Tua / Wali) *
-          </label>
-          <input
-            type="text"
-            required
-            value={form.pickup_person}
-            onChange={(e) => setForm({ ...form, pickup_person: e.target.value })}
-            placeholder="Contoh: Ibu Rina (ibu kandung)"
-            className="w-full rounded-xl border border-border bg-surface px-3.5 py-2 text-sm text-neutral-900 focus:border-sage-500 focus:outline-none"
-          />
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-neutral-700">
+              Nama Penjemput (Orang Tua / Wali) *
+            </label>
+            <input
+              type="text"
+              required
+              value={form.pickup_person}
+              onChange={(e) => setForm({ ...form, pickup_person: e.target.value })}
+              placeholder="Contoh: Ibu Rina (ibu kandung)"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2 text-sm text-neutral-900 focus:border-sage-500 focus:outline-none"
+            />
+          </div>
+
+          <div>
+            <label className="mb-1.5 block text-xs font-medium text-neutral-700">
+              Nomor Telepon Orang Tua / Wali *
+            </label>
+            <input
+              type="tel"
+              required
+              value={form.parent_phone}
+              onChange={(e) => setForm({ ...form, parent_phone: e.target.value })}
+              placeholder="Contoh: 0812-3456-7890"
+              className="w-full rounded-xl border border-border bg-surface px-3.5 py-2 text-sm tabular-nums text-neutral-900 focus:border-sage-500 focus:outline-none"
+            />
+          </div>
         </div>
 
         <div className="flex justify-end gap-2 pt-2">

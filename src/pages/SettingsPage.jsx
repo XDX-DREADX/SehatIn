@@ -9,6 +9,7 @@ import ThemeSettings from '@/features/settings/ThemeSettings';
 import SystemConfig from '@/features/settings/SystemConfig';
 import AccessMatrix from '@/features/settings/AccessMatrix';
 import SignatureManager from '@/features/settings/SignatureManager';
+import DatabaseEditor from '@/features/settings/DatabaseEditor';
 
 export default function SettingsPage() {
   const perms = useRolePermissions();
@@ -32,7 +33,11 @@ export default function SettingsPage() {
       {/* 2-Column Settings Layout */}
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="lg:col-span-3">
-          <SettingsNav activeTab={activeTab} onChange={setActiveTab} />
+          <SettingsNav
+            activeTab={activeTab}
+            onChange={setActiveTab}
+            canEditDatabase={perms.canEditSystemSettings}
+          />
         </div>
 
         <div className="lg:col-span-9">
@@ -47,6 +52,9 @@ export default function SettingsPage() {
           {activeTab === 'tampilan' && <ThemeSettings />}
           {activeTab === 'sistem' && (
             <SystemConfig canEdit={perms.canEditSystemSettings} />
+          )}
+          {activeTab === 'database' && perms.canEditSystemSettings && (
+            <DatabaseEditor />
           )}
           {activeTab === 'hak_akses' && <AccessMatrix />}
         </div>

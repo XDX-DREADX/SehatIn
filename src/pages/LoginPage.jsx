@@ -125,7 +125,7 @@ export default function LoginPage() {
   const stepKey = `${step}-${selectedRole || 'none'}-${selectedDoctor?.profile_id || 'none'}`;
 
   return (
-    <div className="min-h-screen bg-canvas px-4 pt-24 pb-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-transparent px-4 pt-24 pb-12 sm:px-6 lg:px-8">
       <AuthCapsuleNav />
 
       <div className="mx-auto grid max-w-6xl grid-cols-1 items-stretch gap-8 lg:grid-cols-12">

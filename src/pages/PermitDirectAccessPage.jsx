@@ -65,7 +65,7 @@ export default function PermitDirectAccessPage() {
         : null;
 
   return (
-    <div className="min-h-screen bg-canvas px-4 pt-24 pb-12 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-transparent px-4 pt-24 pb-12 sm:px-6 lg:px-8">
       <AuthCapsuleNav />
 
       <div className="mx-auto max-w-4xl">

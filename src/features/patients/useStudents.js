@@ -74,5 +74,21 @@ export function useStudents(search = '') {
     fetchStudents();
   }, [fetchStudents]);
 
+  useEffect(() => {
+    const channelId = `students-sync-${Math.random().toString(36).slice(2, 9)}`;
+    const channel = supabase
+      .channel(channelId)
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'students' },
+        () => fetchStudents()
+      )
+      .subscribe();
+
+    return () => {
+      supabase.removeChannel(channel);
+    };
+  }, [fetchStudents]);
+
   return { students, loading, error, refetch: fetchStudents };
 }

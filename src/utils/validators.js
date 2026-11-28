@@ -49,5 +49,6 @@ export function validatePermitForm(data) {
   if (!data.medical_reason?.trim()) errors.medical_reason = 'Alasan medis wajib diisi.';
   if (!data.return_date) errors.return_date = 'Tanggal pulang wajib dipilih.';
   if (!data.pickup_person?.trim()) errors.pickup_person = 'Nama penjemput wajib diisi.';
+  if (!data.parent_phone?.trim()) errors.parent_phone = 'Nomor telepon orang tua / wali wajib diisi.';
   return errors;
 }
